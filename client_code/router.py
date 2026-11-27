@@ -101,6 +101,19 @@ def set_title(text):
     window.document.title = text + " · " + APP_NAME
 
 
+def _paid(name, args):
+    """The feature name if this address needs $34 lifetime access, else None. Ids: case files c1..c6 (1-3 free,
+    server Cases.FREE_CASES), lessons m<module>l<n> (module 1 free, Academy.FREE_MODULES), the whole Field Kit."""
+    a = str(args[0]) if args else ""
+    if name == "kit":
+        return "The Field Kit"
+    if name == "cases" and a[:1] == "c" and a[1:].isdigit() and int(a[1:]) > 3:
+        return "The full casebook of case files"
+    if name == "academy" and a[:1] == "m" and "l" in a and a[1:a.index("l")].isdigit() and int(a[1:a.index("l")]) > 1:
+        return "Every Academy lesson"
+    return None
+
+
 def show():
     """Open the page for the current address."""
     name, args = parse(window.location.hash)
@@ -121,6 +134,13 @@ def show():
         state.toast("That page is for admins only.", "error")
         name, args = "home", []
         replace(name)
+    paid = _paid(name, args) if state.me() else None
+    if paid:
+        from . import lifetime   # $34 lifetime access (no change while the gate is off: unlocked() is True then)
+        if not lifetime.unlocked():
+            lifetime.offer(paid)
+            name, args = ("home" if name == "kit" else name), []
+            replace(name)
     window.document.title = PAGES[name][1] + " · " + APP_NAME
     window.UI_READY = False
     old = _r["form"]

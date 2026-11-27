@@ -135,6 +135,10 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   to server tests. Deploy, then the Schema Mismatch step. Personal data -> the legal kit (below).
 - **New server function:** in a server module + tests in tools/testing/test_server.py (happy path, bad input,
   someone not allowed; public ones in `PUBLIC`).
+- **Gate a new paid feature ($34 lifetime):** client `if not lifetime.gate("Feature"): return` (or add the address to
+  `router._paid`); server `if not Lifetime.unlocked(me): return dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="Feature")`
+  (state.call then opens the offer); add it to PAID in lifetime_config.py and the README. Lifetime* files are shared
+  copies from template-forms: don't edit (the app's tools/ui/lifetime.js uses smoke.js's admin password).
 - **Demo content:** DemoData.py (`is_demo=True`, `DEMO_TABLES`, children first).
 - **Restyle:** tokens at the top of app.css (light and dark blocks), fonts in head_html, the spinner in theme.css
   (`python -I APP_MAKER/tools/loaders.py apply osinty <preset>`), `LEGAL_THEME` in startup.py.

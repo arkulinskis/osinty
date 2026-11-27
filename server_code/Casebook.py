@@ -11,6 +11,9 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Agents
+from . import Lifetime
+
+FREE_INVESTIGATIONS = 1   # own files without $34 lifetime access (the training sample doesn't count; gate on only)
 
 STATUSES = ("open", "cold", "closed")
 KINDS = ("person", "username", "email", "phone", "address", "place", "domain", "organisation", "vehicle", "image", "event", "document", "note")
@@ -102,6 +105,9 @@ def create_investigation(title, subject="", objective=""):
         return C.fail("Give the investigation a title (at least 2 characters).")
     if len(app_tables.investigations.search(owner=me)) >= MAX_INVESTIGATIONS:
         return C.fail("You have %d investigations. Delete a few old ones first." % MAX_INVESTIGATIONS)
+    if not Lifetime.unlocked(me) and len([r for r in app_tables.investigations.search(owner=me)
+                                          if r["title"] != SAMPLE["title"]]) >= FREE_INVESTIGATIONS:
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="The full casebook")
     if C.rate_limited("create_investigation", 20, 3600):
         return C.fail("That's a lot of new files in an hour. Try again later.")
     inv = app_tables.investigations.add_row(owner=me, title=title, subject=C.text(subject, 160), objective=C.text(objective, 600, multiline=True),

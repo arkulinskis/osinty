@@ -9,6 +9,9 @@ from anvil.tables import app_tables
 from . import common as C
 from . import Agents
 from . import lessons_content as LC
+from . import Lifetime
+
+FREE_MODULES = 1   # module 1 is free; the rest need $34 lifetime access (only while the gate is on)
 
 PASS_XP = 30
 PERFECT_XP = 10
@@ -49,6 +52,8 @@ def get_lesson(lesson_id):
     m, i, lesson = LC.lesson_by_id(lesson_id)
     if lesson is None:
         return C.fail("That lesson doesn't exist.")
+    if m["num"] > FREE_MODULES and not Lifetime.unlocked(me):
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="Every Academy lesson")
     flat = [x[2]["id"] for x in LC.all_lessons()]
     pos = flat.index(lesson["id"])
     p = app_tables.progress.get(user=me, lesson_id=lesson["id"])
@@ -64,6 +69,8 @@ def submit_quiz(lesson_id, answers):
     m, _i, lesson = LC.lesson_by_id(lesson_id)
     if lesson is None:
         return C.fail("That lesson doesn't exist.")
+    if m["num"] > FREE_MODULES and not Lifetime.unlocked(me):
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="Every Academy lesson")
     quiz = lesson["quiz"]
     if not isinstance(answers, list) or len(answers) != len(quiz):
         return C.fail("Answer every question first.")

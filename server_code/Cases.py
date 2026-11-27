@@ -12,6 +12,9 @@ from anvil.tables import app_tables
 from . import common as C
 from . import Agents
 from . import cases_content as CC
+from . import Lifetime
+
+FREE_CASES = 3   # case files 1-3 are free; the rest need $34 lifetime access (only while the gate is on)
 
 HINT_COST = 8
 WRONG_COST = 4
@@ -95,6 +98,13 @@ def _case_or_fail(case_id):
     return CC.case_by_id(case_id) if isinstance(case_id, str) else None
 
 
+def _locked(case):
+    return case["num"] > FREE_CASES and not Lifetime.unlocked()
+
+
+LOCKED = dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="The full casebook of case files")
+
+
 # ------------------------------------------------------------------------------------------- callables
 @anvil.server.callable(require_user=True)
 def list_cases():
@@ -105,13 +115,15 @@ def list_cases():
         if r["xp"]:
             solvers[r["case_id"]] = solvers.get(r["case_id"], 0) + 1
     out = []
+    free = Lifetime.unlocked(me)
     for c in CC.CASES:
         r = runs.get(c["id"])
         out.append({"id": c["id"], "num": c["num"], "title": c["title"], "codename": c["codename"], "level": c["level"],
                     "xp": c["xp"], "minutes": c["minutes"], "teaser": c["teaser"], "client": c["client"], "module": c["module"],
                     "sources": c["sources"], "questions": len(c["questions"]),
                     "status": (r["status"] if r else "new"), "solved": bool(r and r["xp"]), "best": int(r["score"] or 0) if r else 0,
-                    "answered": len(r["answers"] or {}) if r else 0, "solvers": solvers.get(c["id"], 0)})
+                    "answered": len(r["answers"] or {}) if r else 0, "solvers": solvers.get(c["id"], 0),
+                    "locked": c["num"] > FREE_CASES and not free})
     return {"cases": out, "sources": CC.SOURCES}
 
 
@@ -121,6 +133,8 @@ def get_case(case_id):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     r = _run(me, case)
     info = {k: case[k] for k in ("id", "num", "title", "codename", "level", "xp", "minutes", "teaser", "client", "brief", "exhibits", "sources", "module")}
     return C.ok(case=info, sources=CC.SOURCES, state=_state(case, r))
@@ -132,6 +146,8 @@ def case_search(case_id, source, query):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     if source not in case["sources"]:
         return C.fail("That source isn't available in this case.")
     query = C.text(query, 120)
@@ -156,6 +172,8 @@ def case_pin(case_id, doc_id, flag):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     r = _run(me, case)
     if r is None or doc_id not in (r["found"] or []):
         return C.fail("Find that document before you pin it.")
@@ -172,6 +190,8 @@ def case_hint(case_id, question_id):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     q = next((x for x in case["questions"] if x["id"] == question_id), None)
     if q is None:
         return C.fail("That question doesn't exist.")
@@ -193,6 +213,8 @@ def case_answer(case_id, question_id, answer):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     q = next((x for x in case["questions"] if x["id"] == question_id), None)
     if q is None:
         return C.fail("That question doesn't exist.")
@@ -231,6 +253,8 @@ def case_reset(case_id):
     case = _case_or_fail(case_id)
     if case is None:
         return C.fail("That case file doesn't exist.")
+    if _locked(case):
+        return dict(LOCKED)
     r = _run(me, case)
     if r is None:
         return C.ok(state=_state(case, None))

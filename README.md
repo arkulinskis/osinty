@@ -56,6 +56,22 @@ Privacy & Terms page (footer link, `#legal`).
 - **Bulletins:** post notes (note / new / alert) shown in every agent's office; delete them.
 - **Demo data:** 8 demo agents with progress and solved cases (they fill the leaderboard) and 3 bulletins; remove or reload it.
 
+## Lifetime access ($34)
+
+One payment unlocks the paid features for good. **Off until the App Secret `stripe_secret_key` is set**: until then
+everything is free and no prices show. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`.
+
+- **Free:** case files 1 to 3 (`Cases.FREE_CASES`), Academy module 1 (`Academy.FREE_MODULES`), one own investigation plus
+  the training file (`Casebook.FREE_INVESTIGATIONS`), the Client Chair, ranks, badges, the Bureau.
+- **Paid:** case files 4+ (every case callable checks `Cases._locked`), lessons in modules 2 to 8 (`get_lesson`,
+  `submit_quiz`), more investigations (`create_investigation`) and the Field Kit (`#kit`; saving tools in `toggle_kit`;
+  the gadgets run in the browser, so the page check in `router._paid` is what stops them). `router._paid` opens the
+  offer before a locked case, lesson or the kit; `state.call` opens it when the server says `lifetime`.
+- Not built: the plan's certificate (the app has none yet).
+- Buy: Profile -> Lifetime access (shown once the key is set). Admin -> Overview -> Lifetime sales ($34).
+  Code: `server_code/Lifetime.py`, `server_code/lifetime_config.py`, `client_code/lifetime.py`,
+  `client_code/Dialogs/LifetimeOffer`, `client_code/Dialogs/LifetimeSales` (shared copies from template-forms).
+
 ## Setting it up in Anvil (once)
 
 1. In the Anvil editor: **Create app → Clone from GitHub**, and paste `https://github.com/arkulinskis/osinty`.

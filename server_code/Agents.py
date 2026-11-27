@@ -14,6 +14,7 @@ from . import common as C
 from . import DemoData
 from . import cases_content as CC
 from . import lessons_content as LC
+from . import Lifetime
 
 RANKS = [(0, "Rookie"), (120, "Gumshoe"), (320, "Operative"), (600, "Field Agent"), (950, "Detective"),
          (1400, "Senior Investigator"), (1850, "Master Sleuth")]
@@ -256,6 +257,8 @@ def get_kit():
 @anvil.server.callable(require_user=True)
 def toggle_kit(tool_id, flag):
     me = C.require_user()
+    if not Lifetime.unlocked(me):   # the Field Kit needs $34 lifetime access (only while the gate is on)
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), lifetime="The Field Kit")
     if not isinstance(tool_id, str) or not TOOL_ID.match(tool_id):
         return C.fail("Unknown tool.")
     before = snapshot(me)

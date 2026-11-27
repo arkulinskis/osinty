@@ -128,7 +128,7 @@ def main():
     only = args[args.index("--only") + 1] if "--only" in args else None  # e.g. --only a11y.js
     # The essentials (the user's rule, 2026-11-07): smoke.js opens every address signed out, as an agent and as admin,
     # at desktop and phone width. Add a11y.js / design.js from template-forms when a full check is wanted.
-    for script, window in (("smoke.js", "1280,1000"), ("smoke.js", "390,844")):
+    for script, window in (("smoke.js", "1280,1000"), ("smoke.js", "390,844"), ("lifetime.js", "1280,1000")):
         if only and script != only:
             continue
         text = drive(script, window, out / (script.replace(".js", "") + ("-phone" if window.startswith("390") else "")))

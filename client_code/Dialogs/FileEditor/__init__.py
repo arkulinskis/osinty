@@ -1,4 +1,5 @@
 from anvil import *
+import anvil.server
 
 from ._anvil_designer import FileEditorTemplate
 from ... import state
@@ -38,7 +39,15 @@ class FileEditor(FileEditorTemplate):
                 r = state.call("update_investigation", self.inv["id"],
                                {"title": title, "subject": self.subject_box.text or "", "objective": self.objective_box.text or ""})
             else:
-                r = state.call("create_investigation", title, self.subject_box.text or "", self.objective_box.text or "")
+                r = anvil.server.call("create_investigation", title, self.subject_box.text or "", self.objective_box.text or "")
+                if r.get("lifetime"):   # the free file is used: close this and show the $34 offer
+                    self.raise_event("x-close-alert", value=None)
+                    from ... import lifetime
+                    lifetime.offer(r["lifetime"])
+                    return
+                if not r.get("ok"):
+                    state.toast(r.get("error") or "That didn't work.", "error")
+                    r = None
         finally:
             self.save_button.enabled = True
         if r:
