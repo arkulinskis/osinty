@@ -1,7 +1,8 @@
 # Osinty
 
 Osinty is an OSINT academy styled like a private eye's office. It teaches open-source intelligence (OSINT)
-the way private investigators use it: 24 lessons with quizzes, 6 interactive fictional case files worked in a
+the way private investigators use it: 42 lessons in 14 modules, each with a worked example and a quiz, 8 interactive
+fictional case files worked in a
 simulated search terminal, a private casebook with a corkboard, and a field kit of gadgets and real tools.
 For anyone curious about investigation work, from hobbyists to people heading for a PI licence.
 Built on [Anvil](https://anvil.works).
@@ -11,18 +12,23 @@ Built on [Anvil](https://anvil.works).
 
 ## What it does
 
-**For everyone:** a noir landing page (corkboard hero, how it works, the 8 modules, a terminal teaser, the code of
+**For everyone:** a noir landing page (corkboard hero, how it works, the 14 modules, a terminal teaser, the code of
 conduct, FAQ), sign-up with email and password or Google, feedback through Prepsto ("Submit feedback" in the footer and menu opens its panel), and the
 Privacy & Terms page (footer link, `#legal`).
 
 **For agents (members):**
 - **The Office** (`#home`): rank shield + XP bar, streak, the daily briefing memo (a tip a day; "sign" it for +5 XP once
   a day), next lesson, open case file, casebook count, 13 commendations (badges), the Bureau leaderboard, bulletins from HQ.
-- **Academy** (`#academy`, `#academy/<lesson>`): 8 modules x 3 lessons (mindset and law, search, people and records,
-  SOCMINT, images and video, geolocation, companies and domains, going pro). Each lesson: briefing, field steps, tool
-  links, a field note and a 3-question quiz graded on the server (2/3 passes: 30 XP, perfect +10, retakes earn the difference).
-- **Case files** (`#cases`, `#cases/<id>`): 6 fictional investigations (lost cat, romance scam, fake shop network,
-  insurance alibi, skip trace, missing-person search party). The terminal searches six sources (web, social, records,
+- **Academy** (`#academy`, `#academy/<lesson>`): 14 modules x 3 lessons = 42 lessons (mindset and law, search, people
+  and records, SOCMINT, images and video, geolocation, companies and domains, going pro, and since 2026-11-28:
+  verification and disinformation, planes and ships, thinking like an analyst, evidence and chain of custody, due
+  diligence and sanctions, ethics/safety/wellbeing). Each lesson: briefing, a step-by-step **worked example**, field
+  steps, tool links, a field note and a quiz graded on the server (4 questions each, 168 in all; two thirds passes:
+  30 XP, perfect +10, retakes earn the difference). Modules 9-14 also list **common mistakes** and **sources and further
+  reading** (source-checked; date-sensitive rules marked "as of November 2026"). 29 daily-briefing tips.
+- **Case files** (`#cases`, `#cases/<id>`): 8 fictional investigations (lost cat, romance scam, fake shop network,
+  insurance alibi, skip trace, missing-person search party, a viral flood-photo hoax pushed by a fake network (#7,
+  verification), and a renamed tanker owned by a sanctioned company (#8, due diligence and the 50 percent rule)). The terminal searches six sources (web, social, records,
   WHOIS, TimeVault archive, image lab); rare clues only turn up once an earlier document revealed them (pivots).
   Clicking `code` text or an exhibit copies it into the search box. Pin evidence, keep a notebook, answer free-text
   questions; hints cost 8 points, wrong answers 4; XP = case XP x score, once. A debrief explains what a pro does next.
@@ -40,9 +46,10 @@ Privacy & Terms page (footer link, `#legal`).
   "Add the training file" creates a finished sample board.
 - **Field Kit** (`#kit`, `#kit/<gadget>`): 6 gadgets (Dork Builder, Username Permutator, Email Permutator, EXIF Reader
   that reads photos in the browser only, ID & time decoder for X/Discord snowflakes and Unix times, Admiralty Source
-  Grader) and a library of 41 real tools with tips, category filter, search and starring. Every card shows when it
+  Grader) and a library of 48 real tools with tips, category filter, search and starring. Every card shows when it
   was last checked and a Paywalled / Unmaintained / Frozen stamp where it applies (EO Browser replaced by Copernicus
-  Browser, Maigret added, Nov 2026).
+  Browser, Maigret added, Nov 2026; Content Credentials Verify, OFAC Sanctions List Search, GLEIF, VesselFinder,
+  Global Fishing Watch, ADS-B Exchange and Google Fact Check Explorer added 2026-11-28).
 - **Dossier** (`#profile`): rank ladder, stats, commendations, "stay in the shadows" (hide from the leaderboard),
   agent name, theme, password reset.
 - Ranks by XP: Rookie 0, Gumshoe 120, Operative 320, Field Agent 600, Detective 950, Senior Investigator 1400,

@@ -7,7 +7,8 @@ from ... import os_kit, router, state
 
 
 class Lesson(LessonTemplate):
-    """#academy/<lessonId>: one lesson sheet (briefing, field steps, tools, field note) and its 3-question pop quiz,
+    """#academy/<lessonId>: one lesson sheet (briefing, worked example, field steps, common mistakes, tools, field note,
+    sources) and its pop quiz (two thirds to pass),
     graded on the server (the answers never reach the browser before you hand in). Server: get_lesson, submit_quiz."""
 
     def __init__(self, args=(), **properties):
@@ -33,6 +34,23 @@ class Lesson(LessonTemplate):
         if d.get("best"):
             n["best"].textContent = "Passed · best %s/%s" % (d["best"]["score"], d["best"]["total"])
         n["body"].innerHTML = os_kit.paras(L["body"])
+        ex = L.get("example") or {}
+        self.example_box.visible = bool(ex.get("steps"))
+        if ex.get("steps"):
+            n["example_title"].innerHTML = os_kit.md(ex.get("title", ""))
+            n["example_steps"].innerHTML = "".join('<li class="ls-step">' + os_kit.md(x) + "</li>" for x in ex["steps"])
+            n["example_out"].innerHTML = ("<strong>Result:</strong> " + os_kit.md(ex["result"])) if ex.get("result") else ""
+        mistakes = L.get("mistakes") or []
+        self.mistakes_box.visible = bool(mistakes)
+        n["mistakes"].innerHTML = "".join("<li>" + os_kit.md(x) + "</li>" for x in mistakes)
+        sources = L.get("sources") or []
+        self.sources_box.visible = bool(sources)
+        n["sources"].innerHTML = "".join(
+            '<li><a href="' + os_kit.esc(u) + '" target="_blank" rel="noopener">' + os_kit.esc(t) + "</a></li>"
+            for t, u in sources if str(u).startswith("https://"))
+        total = len(L["quiz"])
+        need = -(-total * 2 // 3)
+        n["quiz_rule"].textContent = "%d of %d to pass. The answers are checked at HQ." % (need, total)
         self.steps_panel.items = L["steps"]
         self.tools_box.visible = bool(L["tools"])
         self.tools_panel.items = [t for t in L["tools"]]

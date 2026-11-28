@@ -685,6 +685,11 @@ html.ui-dark .of-memo { background-color: #e9dfc8; }
 .anvil-role-ls-tools > div { display: flex; gap: 8px; flex-wrap: wrap; }
 .ls-tool-host { max-width: 100%; }
 .ls-tool-host .ui-badge { padding: 7px 11px; white-space: normal; max-width: 100%; }
+.ls-example { border-left: 3px solid var(--c-brand); padding-left: 16px; }
+.ls-example-title { font-weight: 600; margin: 4px 0 12px; }
+.ls-example-out { margin: 12px 0 0; }
+.ls-mistakes, .ls-src { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.ls-src a { overflow-wrap: anywhere; }
 .ls-note { background: #f4e58c; color: #3b3216; padding: 18px 20px 16px; transform: rotate(-.8deg); box-shadow: 0 8px 18px rgba(0, 0, 0, .16); border-radius: 2px; margin: 30px 6px; }
 html.ui-dark .ls-note { background: #d9c96d; }
 .ls-note b { font: 400 1rem/1 var(--font-display); display: block; margin-bottom: 6px; color: #3b3216; }

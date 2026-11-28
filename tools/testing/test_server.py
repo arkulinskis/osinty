@@ -131,7 +131,7 @@ office = call("get_office")
 assert M["DemoData"].state() == "loaded", "demo loads on first visit"
 assert office["board"]["rows"][0]["name"] == "Maya Chen" and office["board"]["rows"][0]["demo"]
 assert len(office["bulletins"]) == 3 and office["me"]["rank"] == "Rookie" and office["next_lesson"]["id"] == "m1l1"
-assert office["next_case"]["id"] == "c1" and office["lessons_total"] == 24
+assert office["next_case"]["id"] == "c1" and office["lessons_total"] == M["Agents"].TOTAL_LESSONS == 42
 assert len(office["badges"]) == len(M["Agents"].BADGES) and not any(b["earned"] for b in office["badges"])
 as_user(admin)
 ok(call("demo_remove"))
@@ -174,7 +174,7 @@ as_user(None)
 assert denied("get_academy") and denied("get_lesson", "m1l1") and denied("submit_quiz", "m1l1", [0, 0, 0])
 as_user(ana)
 ac = call("get_academy")
-assert len(ac["modules"]) == 8 and ac["total"] == 24 and ac["done"] == 0
+assert len(ac["modules"]) == 14 and ac["total"] == 42 and ac["done"] == 0
 le = ok(call("get_lesson", "m1l1"))
 assert le["next"] == "m1l2" and le["prev"] is None and le["best"] is None
 assert all("answer" not in q and "why" not in q for q in le["lesson"]["quiz"]), "answers never reach the browser before grading"
@@ -186,20 +186,31 @@ right = [q["answer"] for q in L1["quiz"]]
 wrong = [(a + 1) % len(q["options"]) for a, q in zip(right, L1["quiz"])]
 r = ok(call("submit_quiz", "m1l1", wrong))
 assert r["passed"] is False and r["xp_gained"] == 0 and r["score"] == 0 and not T.progress.search(user=ana)
-two = right[:2] + wrong[2:]
+need = -(-len(right) * 2 // 3)  # two thirds, rounded up
+almost = right[:need - 1] + wrong[need - 1:]
+assert ok(call("submit_quiz", "m1l1", almost))["passed"] is False, "one short of two thirds fails"
+two = right[:need] + wrong[need:]
 r = ok(call("submit_quiz", "m1l1", two))
-assert r["passed"] and r["xp_gained"] == 30 and r["score"] == 2
+assert r["passed"] and r["xp_gained"] == 30 and r["score"] == need
 assert [b["id"] for b in r["badges"]] == ["first_lesson"], r["badges"]
 r = ok(call("submit_quiz", "m1l1", right))
 assert r["xp_gained"] == 10, "a better retake earns the difference"
 r = ok(call("submit_quiz", "m1l1", right))
 assert r["xp_gained"] == 0, "no XP twice"
-ok(call("submit_quiz", "m1l1", [True, "x", None]))  # junk answers are just wrong
+ok(call("submit_quiz", "m1l1", [True, "x", None, 1.5]))  # junk answers are just wrong
 assert ana["xp"] == 45 and call("get_academy")["done"] == 1
 for m, i, lesson in LCm.all_lessons():
     for q in lesson["quiz"]:
         assert 0 <= q["answer"] < len(q["options"]) and q["why"], lesson["id"]
-    assert len(lesson["quiz"]) == 3 and lesson["body"] and lesson["steps"], lesson["id"]
+    assert len(lesson["quiz"]) >= 4 and lesson["body"] and lesson["steps"], lesson["id"]
+    ex = lesson.get("example") or {}
+    assert ex.get("title") and len(ex.get("steps") or []) >= 3, "every lesson has a worked example: %s" % lesson["id"]
+    assert all(str(u).startswith("https://") for _t, u in lesson.get("sources") or []), lesson["id"]
+    assert len({q["q"] for q in lesson["quiz"]}) == len(lesson["quiz"]), lesson["id"]
+assert sum(len(x[2]["quiz"]) for x in LCm.all_lessons()) >= 160
+assert all(le_m["id"] for le_m in LCm.MODULES) and len({x[2]["id"] for x in LCm.all_lessons()}) == 42
+pub = ok(call("get_lesson", "m12l1"))["lesson"]
+assert pub["example"]["steps"] and pub["mistakes"] and pub["sources"] and all("answer" not in q for q in pub["quiz"])
 
 # every tool id a lesson mentions exists in the Field Kit library (client_code/os_data.py: TOOLS + GADGETS)
 import re  # noqa: E402
@@ -222,7 +233,7 @@ as_user(None)
 assert denied("list_cases") and denied("get_case", "c1") and denied("case_search", "c1", "web", "cat")
 as_user(ana)
 lc = call("list_cases")
-assert len(lc["cases"]) == 6 and lc["cases"][0]["status"] == "new" and lc["cases"][0]["solvers"] >= 1
+assert len(lc["cases"]) == 8 and lc["cases"][0]["status"] == "new" and lc["cases"][0]["solvers"] >= 1
 g = ok(call("get_case", "c1"))
 assert g["state"]["status"] == "new" and g["state"]["found"] == [] and '"accept"' not in json.dumps(g)
 bad(call("get_case", "zzz"))
@@ -348,7 +359,7 @@ for fn, args in [("admin_training", ()), ("admin_bulletins", ()), ("post_bulleti
     assert denied(fn, *args), fn
 as_user(admin)
 tr = call("admin_training")
-assert len(tr["lessons"]) == 24 and tr["cases"][0]["solved"] >= 2
+assert len(tr["lessons"]) == 42 and tr["cases"][0]["solved"] >= 2
 bad(call("post_bulletin", "", "body"))
 b = ok(call("post_bulletin", "New lesson!", "Module 9 is coming.", "weird"))["bulletin"]
 assert b["kind"] == "note" and b["author"] == "The Admin"

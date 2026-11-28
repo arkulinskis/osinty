@@ -10,9 +10,10 @@ calls what, so changes don't need a re-read of the code. Regenerate it after eve
 (`python -I APP_MAKER\standard\app_map.py osinty`) and commit it with the change.
 
 **What it is:** an app that teaches open-source intelligence the way private investigators use it. Agents (members)
-train in the Academy (24 lessons, server-graded quizzes), work 6 fictional case files in a simulated search terminal,
+train in the Academy (14 modules, 42 lessons with worked examples, 168 server-graded quiz questions), work 8 fictional
+case files in a simulated search terminal,
 keep private investigations in a Casebook (corkboard, Admiralty grades, printable report) and use a Field Kit
-(6 in-browser gadgets + 41 real tools). XP, 7 ranks, streaks, 13 badges and a leaderboard ("the Bureau"). Admins see
+(6 in-browser gadgets + 48 real tools). XP, 7 ranks, streaks, 13 badges and a leaderboard ("the Bureau"). Admins see
 training stats and post bulletins.
 
 **Where it lives:**
@@ -145,6 +146,16 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   (Cases.py), which re-check the run (`clean_trial`) and send it back; pins stay client-side. `router.after_sign_in`
   calls `claim_trial` (XP once, answers re-checked). To open another case to guests, add it to OPEN_ARGS and make
   TRIAL_CASE a set.
+- **Academy content (course expansion 2026-11-28):** modules 1-8 in `server_code/lessons_content.py`; their worked
+  examples + 4th quiz question in `lessons_extra.py` (EXTRA, merged at import); modules 9-14 in `lessons_new.py`
+  (NEW_MODULES, same shape plus `example` {title, steps, result}, `mistakes` [..], `sources` [[label, https url]]).
+  The Lesson page shows the optional boxes only when present. New questions are written with the right option second;
+  `lessons_content._spread` rotates their options by a crc32 of the question text so answers land in every position
+  (stable, never random). Pass mark = two thirds rounded up (Academy._xp_for). test_server.py checks every lesson has a
+  worked example and 4+ questions, and every tool id exists. Facts must be source-checked; date-sensitive rules
+  (US beneficial ownership, UK ID verification, California DROP) are marked "as of November 2026": re-check them.
+- **Case files #7-#8** live in `server_code/cases_more.py` (MORE_CASES, appended to cases_content.CASES). Append new
+  cases there or in a new module; never renumber ids (runs and stats use them).
 - **Client chair:** content in `server_code/chair_content.py` (append clients, never renumber ids: the daily deal and
   vote counts use them). `Chair.deal(day)` = seeded shuffle per 10-day cycle; day #1 = 2026-11-20 (UTC). Tables
   `chair_stats` / `chair_runs` are read with try/except, so the page works before the schema is accepted.
