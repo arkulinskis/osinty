@@ -8,7 +8,7 @@ from ._anvil_designer import ShellTemplate
 from ... import auth, router, state
 
 THEMES = ["auto", "light", "dark"]
-RADIO = ["spiralis", "toulouse", "high-notes"]  # moody tracks streamed by ArkMusic (theme/assets/ark-music.js)
+RADIO = ["spiralis", "toulouse", "high-notes", "the-labyrinth", "a-moment"]  # moody tracks streamed by ArkMusic (theme/assets/ark-music.js)
 
 
 class Shell(ShellTemplate):
