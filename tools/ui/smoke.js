@@ -96,8 +96,13 @@
     await open('#home', /Agent Smoke/);
     await open('#academy', /training files/);
     await open('#academy/m1l1', /Pop quiz/);
+    await open('#academy/m1l2', /Worked example/);  // old lessons gained worked examples (2026-11-28)
+    await open('#academy/m12l1', /Common mistakes/);  // modules 9-14
+    await open('#academy/m14l3', /Sources and further reading/);
     await open('#academy/nope', /doesn't exist/);
     await open('#cases', /filing cabinet/);
+    await open('#cases/c7', /FIELD TERMINAL/);
+    await open('#cases/c8', /FIELD TERMINAL/);
     await open('#cases/c1', /FIELD TERMINAL/);
     type($('.cd-search input'), 'biscuit');
     button(/Run/, '.cd-search').click();

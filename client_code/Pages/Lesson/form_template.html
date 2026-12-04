@@ -13,20 +13,34 @@
             <span class="ui-badge brand" anvil:name="xp_badge"><i class="ic ic-bolt"></i>Up to 40 XP</span>
           </div>
           <div class="ls-body" anvil:dom-node="body"></div>
+          <div class="ls-box ls-example" anvil:name="example_box">
+            <h2 class="ls-h"><i class="ic ic-folder"></i>Worked example</h2>
+            <p class="ls-example-title" anvil:dom-node="example_title"></p>
+            <ol class="ls-steps ls-example-steps" anvil:dom-node="example_steps"></ol>
+            <p class="ls-example-out" anvil:dom-node="example_out"></p>
+          </div>
           <div class="ls-box">
             <h2 class="ls-h"><i class="ic ic-target"></i>In the field</h2>
             <ol class="ls-steps"><anvil-component type="RepeatingPanel" name="steps_panel" prop:item_template="Osinty.Items.StepRow" prop:role='["contents"]'></anvil-component></ol>
+          </div>
+          <div class="ls-box" anvil:name="mistakes_box">
+            <h2 class="ls-h"><i class="ic ic-x"></i>Common mistakes</h2>
+            <ul class="ls-mistakes" anvil:dom-node="mistakes"></ul>
           </div>
           <div class="ls-box" anvil:name="tools_box">
             <h2 class="ls-h"><i class="ic ic-tool"></i>Tools for this</h2>
             <anvil-component type="RepeatingPanel" name="tools_panel" prop:item_template="Osinty.Items.ToolChip" prop:role='["ls-tools"]'></anvil-component>
           </div>
           <div class="ls-note"><b>Field note</b><span anvil:dom-node="note"></span></div>
+          <div class="ls-box ls-sources" anvil:name="sources_box">
+            <h2 class="ls-h"><i class="ic ic-book"></i>Sources and further reading</h2>
+            <ul class="ls-src" anvil:dom-node="sources"></ul>
+          </div>
           <a class="ls-chair" href="#chair" anvil:dom-node="chair_link"><span class="os-stamp">Practise it</span><span>Sit in the client chair: three fictional clients a day, and you decide who gets an investigator.</span><i class="ic ic-arrow"></i></a>
 
           <section class="ls-quiz" aria-labelledby="quiz-h">
             <h2 id="quiz-h"><i class="ic ic-edit"></i>Pop quiz</h2>
-            <p class="muted small">Two out of three to pass. The answers are checked at HQ.</p>
+            <p class="muted small" anvil:dom-node="quiz_rule">Two out of three to pass. The answers are checked at HQ.</p>
             <div class="ls-result" anvil:name="result">
               <span class="os-stamp" anvil:dom-node="stamp"></span>
               <div><b anvil:dom-node="score"></b><div class="small muted" anvil:dom-node="score_note"></div></div>

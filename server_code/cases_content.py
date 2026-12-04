@@ -372,6 +372,10 @@ CASES: list = [
     },
 ]
 
+from .cases_more import MORE_CASES as _MORE  # noqa: E402  (case files #7 and #8)
+
+CASES.extend(_MORE)
+
 
 def case_by_id(case_id):
     for c in CASES:

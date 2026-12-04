@@ -1,4 +1,7 @@
-"""The Academy's curriculum: 8 modules x 3 lessons, each with a briefing, field steps, tools and a quiz.
+"""The Academy's curriculum: 14 modules x 3 lessons, each with a briefing, a worked example, field steps, tools and a quiz.
+
+Modules 1-8 live here; their worked examples and extra quiz questions are in lessons_extra.py (merged below), and
+modules 9-14 (with common mistakes and sources) are in lessons_new.py.
 
 Content only (no Anvil calls). Academy.py serves it and grades the quizzes, so the answers never reach
 the browser before someone has answered. Text may use **bold** and `code`; the page renders those two.
@@ -773,6 +776,37 @@ MODULES: list = [
     },
 ]
 
+import zlib  # noqa: E402
+
+from .lessons_extra import EXTRA as _EXTRA  # noqa: E402
+from .lessons_new import NEW_MODULES as _NEW  # noqa: E402
+
+
+
+def _spread(q):
+    """The new questions are written with the right option second; rotate their options by a fixed amount taken
+    from the question text (crc32, stable across runs), so the right answer lands in every position."""
+    k = zlib.crc32(q["q"].encode("utf-8")) % len(q["options"])
+    opts = q["options"][k:] + q["options"][:k]
+    return dict(q, options=opts, answer=(q["answer"] - k) % len(opts))
+
+
+for _m in _NEW:
+    for _lesson in _m["lessons"]:
+        _lesson["quiz"] = [_spread(q) for q in _lesson["quiz"]]
+for _x in _EXTRA.values():
+    _x["quiz"] = [_spread(q) for q in _x["quiz"]]
+
+MODULES.extend(_NEW)
+for _m in MODULES:
+    for _lesson in _m["lessons"]:
+        _x = _EXTRA.get(_lesson["id"])
+        if _x:
+            _lesson.setdefault("example", _x["example"])
+            if not _lesson.get("_extra_merged"):
+                _lesson["quiz"] = _lesson["quiz"] + _x["quiz"]
+                _lesson["_extra_merged"] = True
+
 # Daily briefing tips, one a day (by day of the year).
 TIPS = [
     ("Quote the exact name", "Put names in quotes and add a city or employer: \"Martin Kessler\" Saskatoon beats Martin Kessler every time."),
@@ -796,6 +830,14 @@ TIPS = [
     ("Mirror and crop", "Scammers flip stolen photos. Try a mirrored version and crop to the face."),
     ("Legal is the floor", "Before you dig, ask: is the purpose legitimate and the depth proportionate?"),
     ("Log everything", "Time, query, source, result. Your log is your memory and your defence."),
+    ("Stop before you share", "If a post makes you furious, that's the moment to check who made it and find the original."),
+    ("The IMO number is the ship", "Ships change names and flags. Search the IMO number to see every past identity."),
+    ("Hash it when you grab it", "Record a SHA-256 hash the moment you collect a file. Matching hashes prove it never changed."),
+    ("Hunt the disproof", "Write down what would prove your theory wrong, then look for that first."),
+    ("Say how sure you are", "'Very likely' with a scale beats 'possibly' every time."),
+    ("Check the owners too", "Screen a company's owners, not just its name: a sanctioned 50% owner can block the whole firm."),
+    ("Public is not harmless", "Scattered public facts, put together, can let someone find a person who doesn't want to be found."),
+    ("Sound off first", "Watch distressing footage muted first. Breaks are part of the method."),
 ]
 
 

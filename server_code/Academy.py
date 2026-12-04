@@ -1,6 +1,6 @@
 """Academy: the curriculum (lessons_content.py), lesson pages and quiz grading.
 
-XP per lesson: 30 for passing (2 of 3 or better), +10 for a perfect score. A retake that does better
+XP per lesson: 30 for passing (two thirds or better), +10 for a perfect score. A retake that does better
 earns the difference, never more than once.
 """
 import anvil.server
@@ -25,6 +25,9 @@ def _xp_for(score, total):
 
 def _public_lesson(lesson):
     out = {k: lesson[k] for k in ("id", "title", "minutes", "summary", "body", "steps", "tools", "field_note")}
+    out["example"] = lesson.get("example") or None
+    out["mistakes"] = lesson.get("mistakes") or []
+    out["sources"] = [list(x) for x in lesson.get("sources") or []]
     out["quiz"] = [{"q": q["q"], "options": q["options"]} for q in lesson["quiz"]]
     return out
 
