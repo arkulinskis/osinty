@@ -8,7 +8,7 @@ For anyone curious about investigation work, from hobbyists to people heading fo
 Built on [Anvil](https://anvil.works).
 
 - **App repo:** github.com/arkulinskis/osinty (branch `master`). Anvil pulls `master`.
-- **Live:** https://osinty.anvil.app
+- **Live:** https://osinty.yourupskill.com
 
 ## What it does
 

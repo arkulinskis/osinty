@@ -58,7 +58,7 @@ SEO = {
    "Mindset and law, search, people and records, social media intelligence, images and video, geolocation, companies and domains, going pro, verification and disinformation, planes and ships, analysis, evidence handling, due diligence and sanctions, and ethics and wellbeing."
   ]
  ],
- "site": "https://osinty.anvil.app",
+ "site": "https://osinty.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {

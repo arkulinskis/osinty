@@ -625,9 +625,9 @@ metadata:
 name: Osinty
 native_deps:
   head_html: |
-    <script src="_/theme/legal-kit.js?v=04e8518abc"></script>
+    <script src="_/theme/legal-kit.js?v=174259b4c0"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/osinty.json and run seo.py, not here) -->
-    <link rel="canonical" href="https://osinty.anvil.app/">
+    <link rel="canonical" href="https://osinty.yourupskill.com/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="keywords" content="OSINT course, learn OSINT, open source intelligence training, private investigator training, OSINT tools, SOCMINT, geolocation OSINT, people search techniques, become a private investigator, OSINT due diligence">
     <meta name="author" content="Arkvital">
@@ -636,16 +636,16 @@ native_deps:
     <meta property="og:title" content="Osinty: the OSINT academy for private investigators">
     <meta property="og:description" content="Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook.">
     <meta property="og:locale" content="en_CA">
-    <meta property="og:url" content="https://osinty.anvil.app/">
-    <meta property="og:image" content="https://osinty.anvil.app/_/theme/og-image.png">
+    <meta property="og:url" content="https://osinty.yourupskill.com/">
+    <meta property="og:image" content="https://osinty.yourupskill.com/_/theme/og-image.png">
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Osinty: Learn open-source intelligence the way private investigators use it">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Osinty: the OSINT academy for private investigators">
     <meta name="twitter:description" content="Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook.">
-    <meta name="twitter:image" content="https://osinty.anvil.app/_/theme/og-image.png">
-    <link rel="alternate" type="text/plain" title="Osinty for AI assistants" href="https://osinty.anvil.app/llms.txt">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://osinty.anvil.app/#app", "name": "Osinty", "url": "https://osinty.anvil.app/", "description": "Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook.", "image": "https://osinty.anvil.app/_/theme/og-image.png", "serviceType": "Learn open-source intelligence the way private investigators use it", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://osinty.anvil.app/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Hobbyists and aspiring private investigators"}}, {"@type": "WebSite", "@id": "https://osinty.anvil.app/#site", "url": "https://osinty.anvil.app/", "name": "Osinty", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
+    <meta name="twitter:image" content="https://osinty.yourupskill.com/_/theme/og-image.png">
+    <link rel="alternate" type="text/plain" title="Osinty for AI assistants" href="https://osinty.yourupskill.com/llms.txt">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://osinty.yourupskill.com/#app", "name": "Osinty", "url": "https://osinty.yourupskill.com/", "description": "Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook.", "image": "https://osinty.yourupskill.com/_/theme/og-image.png", "serviceType": "Learn open-source intelligence the way private investigators use it", "provider": {"@id": "https://arkvital.com/#org"}, "areaServed": "Worldwide", "availableChannel": {"@type": "ServiceChannel", "serviceUrl": "https://osinty.yourupskill.com/", "name": "Web browser", "availableLanguage": "en"}, "audience": {"@type": "Audience", "audienceType": "Hobbyists and aspiring private investigators"}}, {"@type": "WebSite", "@id": "https://osinty.yourupskill.com/#site", "url": "https://osinty.yourupskill.com/", "name": "Osinty", "publisher": {"@id": "https://arkvital.com/#org"}}, {"@type": "Organization", "@id": "https://arkvital.com/#org", "name": "Arkvital", "url": "https://arkvital.com", "email": "arkvital@outlook.com", "address": {"@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA"}}]}</script>
     <noscript><div class="seo-noscript">
     <h1>Osinty: the OSINT academy for private investigators</h1>
     <p>Learn open-source intelligence (OSINT) the way private investigators use it: 42 lessons, realistic fictional case files, a field kit of tools and your own casebook.</p>
@@ -654,7 +654,7 @@ native_deps:
     <p>Who it's for: Hobbyists and aspiring private investigators</p>
     <h2>What it does</h2><ul><li>42 lessons in 14 modules, each with a worked example and a quiz</li><li>Eight fictional case files in a simulated search terminal</li><li>A private casebook with a corkboard</li><li>A field kit of gadgets and real OSINT tools</li><li>Ranks, XP, streaks and commendations</li></ul>
     <h2>Questions</h2><h3>Who is Osinty for?</h3><p>Anyone curious about investigation work, from hobbyists to people heading for a private investigator licence.</p><h3>Are the cases real?</h3><p>No. The case files are fictional and worked in a simulated terminal, so you practise without touching real people&#x27;s data.</p><h3>What does it cover?</h3><p>Mindset and law, search, people and records, social media intelligence, images and video, geolocation, companies and domains, going pro, verification and disinformation, planes and ships, analysis, evidence handling, due diligence and sanctions, and ethics and wellbeing.</p>
-    <p><a href="https://osinty.anvil.app/about">About Osinty</a> &middot; <a href="https://osinty.anvil.app/llms.txt">Osinty for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Osinty needs JavaScript in your browser.</p>
+    <p><a href="https://osinty.yourupskill.com/about">About Osinty</a> &middot; <a href="https://osinty.yourupskill.com/llms.txt">Osinty for AI assistants</a> &middot; Made by <a href="https://arkvital.com">Arkvital</a>, Montreal, Canada. Osinty needs JavaScript in your browser.</p>
     </div></noscript>
     <!-- seo:end -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

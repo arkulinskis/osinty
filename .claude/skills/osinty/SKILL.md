@@ -18,7 +18,7 @@ training stats and post bulletins.
 
 **Where it lives:**
 - Folder `C:\Users\arkvi\Documents\CLAUDE\osinty-forms\` = the git clone of **github.com/arkulinskis/osinty**, branch `master`.
-  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: **https://osinty.anvil.app**.
+  "git" layout: the folder *is* the Anvil app. Anvil pulls master; pushing is the deploy. Live: **https://osinty.yourupskill.com**.
 - Converted to native Anvil Forms on branch `forms` from the JavaScript-template version, merged to master
   2026-11-07. The old folder `osinty` (source layout + tools/deploy.py) is retired: its deploy.py refuses
   to run. Its old guide (`osinty\.claude\skills\osinty\SKILL.md`) still holds product recipes and content notes from the JavaScript
