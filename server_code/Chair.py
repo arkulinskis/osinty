@@ -71,8 +71,8 @@ def _vote(num, picks):
             if row is None:
                 row = app_tables.chair_stats.add_row(day=num, client=cid, take=0, cond=0, decline=0)
             row[choice] = int(row[choice] or 0) + 1
-    except Exception:
-        pass  # the table doesn't exist yet (schema not accepted): rulings still work, without crowd numbers
+    except Exception as e:  # the table doesn't exist yet (schema not accepted): rulings still work, without crowd numbers
+        print("chair crowd vote not counted: %r" % (e,))
 
 
 def _rulings(num, picks):
@@ -92,9 +92,10 @@ def _my_run(me, num):
     if me is None:
         return None
     try:
-        return app_tables.chair_runs.get(user=me, day=num)
-    except Exception:
+        runs = app_tables.chair_runs
+    except AttributeError:  # table not created yet (schema not applied)
         return None
+    return runs.get(user=me, day=num)  # a failed read raises: None would let a second ruling earn XP again
 
 
 def _streak(me, num):
@@ -164,11 +165,13 @@ def submit_chair(num, picks):
             _vote(today, clean)
             score = _rulings(today, clean)[1]
             try:
-                app_tables.chair_runs.add_row(user=me, day=today, score=score, picks=clean, created=C.now(), is_demo=False)
+                runs = app_tables.chair_runs
+            except AttributeError:
+                runs = None  # no table yet: no XP until the schema is accepted
+            if runs is not None:
+                runs.add_row(user=me, day=today, score=score, picks=clean, created=C.now(), is_demo=False)
                 before = Agents.snapshot(me)
                 gained = Agents.award(me, CHAIR_XP)
-            except Exception:
-                pass  # no table yet: no XP until the schema is accepted
         streak = _streak(me, today)
     else:
         voted = anvil.server.session.get("chair_voted") or []
