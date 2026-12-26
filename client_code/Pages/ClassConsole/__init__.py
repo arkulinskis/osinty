@@ -163,7 +163,7 @@ class ClassConsole(ClassConsoleTemplate):
         self.case_part.visible = not news
         titles = r.get("titles") or {}
         n["trail"].innerHTML = "".join(
-            "<li><time>%s</time><span><b>%s</b> %s%s</span></li>" % (esc(self._clock(e["t"])), esc(EVENTS.get(e["k"], e["k"])), esc(e["x"]),
+            "<li><time>%s</time><span><b>%s</b> %s%s</span></li>" % (esc(self._clock(e["t"])), esc(EVENTS.get(e["k"], e["k"])), esc(self._what(e["x"])),
                                                                   (" <em>%s</em>" % esc("; ".join(titles.get(x, x) for x in e["d"]))) if e["d"] else "")
             for e in r["trail"]) or "<li>Nothing yet.</li>"
         if news:
@@ -212,6 +212,10 @@ class ClassConsole(ClassConsoleTemplate):
         state.set_control_attr(self.comment_box, "maxlength", 1500)
         self._mark_state(bool(m.get("released")))
         return True
+
+    def _what(self, text):
+        """"q2" in the trail reads as "question 2"."""
+        return "question " + text[1:] if text[:1] == "q" and text[1:].isdigit() else text
 
     def _clock(self, iso):
         return str(anvil.js.new(window.Date, iso).toLocaleString([], {"day": "numeric", "month": "short", "hour": "2-digit", "minute": "2-digit"}))

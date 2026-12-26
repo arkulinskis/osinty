@@ -73,4 +73,4 @@ class ClassHome(ClassHomeTemplate):
         router.go("auth")
 
     def price_click(self, event):
-        lifetime.offer("More classes and your own cases")
+        lifetime.offer("The instructor licence")

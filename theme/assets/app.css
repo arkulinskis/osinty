@@ -1419,7 +1419,7 @@ a.osn-row-link.osn-row-link { display: flex; justify-content: space-between; gap
 .osn-doors > section { padding-bottom: 14px; }
 .osn-doors > section + section { border-left: 1px solid var(--c-line); padding-left: 44px; }
 .osn-doors .ui-field { margin-bottom: 14px; }
-.osn-code-box, .anvil-role-osn-code-box { font: 600 1.4rem/1.2 var(--font-mono) !important; letter-spacing: .12em; text-transform: uppercase; }
+.osn-code-box input, .anvil-role-osn-code-box { font: 600 1.4rem/1.2 var(--font-mono) !important; letter-spacing: .12em; text-transform: uppercase; }
 .osn-class { padding: 26px 0; border-top: 2px solid var(--c-ink); margin-top: 18px; }
 .osn-task { padding: 14px 0; border-bottom: 1px solid var(--c-line); }
 .osn-task-top { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; }
@@ -1452,8 +1452,9 @@ a.osn-row-link.osn-row-link { display: flex; justify-content: space-between; gap
 .osn-foot { margin: 22px 0; }
 .osn-work { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px; align-items: start; }
 .osn-marking { position: sticky; top: calc(var(--header-h) + 14px); border: 1px solid var(--c-line); display: grid; gap: 12px; }
+.osn-work h2 { padding-top: 16px; } .osn-marking h2 { padding-top: 0; }
 .osn-read { padding-bottom: 18px; }
-.osn-trail { padding-left: 26px; } .osn-trail li { padding: 5px 0; }
+.osn-trail { padding-left: 26px; } .osn-trail li { padding: 5px 0; } .osn-trail time { margin-right: 12px; color: var(--c-muted); font: 500 .85rem/1.4 var(--font-mono); }
 
 /* case editor */
 .osn-studio { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: start; }

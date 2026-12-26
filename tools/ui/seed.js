@@ -23,7 +23,7 @@
     (await until(() => button(new RegExp('^\\s*' + source, 'i'), '.cd-srcs'), source)).click();
     type($('.cd-search input'), words);
     button(/^\s*Run/).click();
-    await until(() => $('.cd-log').textContent.includes(words) && $$('.cd-results button').length, 'the answer to ' + words);
+    await until(() => $('.cd-log').textContent.includes(words) && $$('.anvil-role-cd-results button').length, 'the answer to ' + words);
     await sleep(900);
   }
   try {

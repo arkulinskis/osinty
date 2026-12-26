@@ -186,3 +186,10 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
 - Client and server modules share ONE Python package: a server module can't have the same name as a client
   package or module (server `Items.py` + client `Items/` = "Cannot resolve imported module"). The template's example
   server module is `ExampleItems.py` for that reason.
+- **Safety line (2026-12-26):** invented people and places on `.example` only. Nothing may look up, track or profile a real person,
+  and the field kit isn't extended towards that. `#protect` never explains how to find anybody. No public gallery of instructors' cases.
+- **Case ids:** `c*` cabinet, `b*` thinking traps, `s26xx` season (server hides them until their month), `f*` French, `x*` an
+  instructor's own, `<case>@<TASK>` class work. `Cases.resolve()` decides who may open what. Answers stay on the server.
+- **Season stock ends March 2027:** add to `cases_season.py` (with `month` and `solution`) or change the text on `#cases` and the landing.
+- **Evidence board:** state from `client_code/evidence.py`, drawn by `theme/assets/os-nd.js` through `Components/BoardStage`; the same facts
+  must stand in words beside it. New CSS classes start with `osn-`.

@@ -985,7 +985,7 @@ native_deps:
   head_html: |
     <link rel="stylesheet" href="_/theme/nd.css?v=5bbedab50d">
     <script defer src="_/theme/nd-stage.js?v=e8e42a9000"></script>
-    <script defer src="_/theme/os-nd.js?v=fa52352708"></script>
+    <script defer src="_/theme/os-nd.js?v=6bb89020ec"></script>
     <script src="_/theme/legal-kit.js?v=6c7a770aa5"></script>
     <!-- seo:start (APP_MAKER/seo: edit seo/apps/osinty.json and run seo.py, not here) -->
     <link rel="canonical" href="https://osinty.yourupskill.com/">
@@ -1043,7 +1043,7 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="4jv2pps" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=5c20f514c6">
-    <link rel="stylesheet" href="_/theme/app.css?v=f19fc3d3c1">
+    <link rel="stylesheet" href="_/theme/app.css?v=81660980fb">
     <script src="_/theme/app-kit.js?v=1f08340e2b"></script>
     <script src="_/theme/ark-music.js?v=4ee0f1e082"></script>
     <script src="_/theme/os-kit.js?v=c26a533357"></script>

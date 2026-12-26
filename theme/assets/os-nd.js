@@ -193,11 +193,13 @@
           o.userData.pin.visible = !c.off; o.scale.setScalar(P.k);
           o.userData.to = c.off ? { x: q[0] * 0.8, y: deskY + 0.05 + i * 0.012, z: 0.95, rx: -Math.PI / 2, rz: q[2] * 9 } : { x: q[0], y: q[1] + 0.62 * P.k, z: 0.03 + up, rx: 0, rz: q[2] };
         });
+        var lying = s.claims.filter(function (c) { return !(c.strength > 0); }).map(function (c) { return c.id; });   // side by side on the desk, smaller when there are many
+        var room1 = (P.W + 0.5) / Math.max(1, lying.length), small = Math.min(1, room1 / 2.3);
         s.claims.forEach(function (c, i) {
           var q = P.claim(i), held = c.strength > 0, base = -0.75 - q[1] * 1.55;
           claims[c.id].userData.to = held ? { x: q[0], y: base - (1 - c.strength) * 0.55, z: 0.62, rx: 0, rz: (i % 2 ? 1 : -1) * Math.max(0, 0.8 - c.strength) * 0.42 }
-            : { x: q[0], y: deskY + 0.78, z: 0.75, rx: -0.95, rz: (i % 2 ? 1 : -1) * 0.05 };
-          claims[c.id].userData.pin.visible = held;
+            : { x: lying.length === 1 ? q[0] : (lying.indexOf(c.id) - (lying.length - 1) / 2) * room1, y: deskY + 0.78 * small, z: 0.75, rx: -0.95, rz: (i % 2 ? 1 : -1) * 0.05 };
+          claims[c.id].userData.pin.visible = held; claims[c.id].scale.setScalar(held ? 1 : small);
         });
         strings.concat(threads).forEach(function (x) { x.mesh.geometry.dispose(); root.remove(x.mesh); });
         strings = s.strings.filter(function (x) { return cards[x.from] && claims[x.to]; }).map(function (x) { return { a: x.from, b: x.to, s: x.strength, mesh: string(red) }; });
