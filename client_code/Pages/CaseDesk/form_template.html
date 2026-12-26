@@ -4,39 +4,59 @@
       <div class="ui-empty" anvil:name="missing"><i class="ic ic-folder"></i><h2>That case file doesn't exist</h2><p><a href="#cases">Back to the case files</a></p></div>
       <div anvil:name="desk">
         <div class="cd-guest" anvil:name="guest_bar">
-          <span class="os-stamp warn">Training run: not saved</span>
-          <p>No account needed for case file #1. Solve it here, then join the Bureau to bank the XP and open five more cases.</p>
+          <span class="os-stamp warn" data-fr="Entraînement : non enregistré">Training run: not saved</span>
+          <p data-fr="Aucun compte requis pour ce dossier. Créez-en un ensuite pour garder vos XP et ouvrir les autres.">No account needed for this one. Solve it here, then join the Bureau to bank the XP and open the other files.</p>
           <anvil-component type="Button" name="join_button" prop:text="Join the Bureau" prop:role='["btn", "btn-sm", "btn-primary"]'></anvil-component>
         </div>
         <div class="cd-top">
           <div>
-            <a class="small muted cd-back" href="#cases"><i class="ic ic-back"></i> All case files</a>
+            <a class="small muted cd-back" href="#cases"><i class="ic ic-back"></i> <span data-fr="Tous les dossiers">All case files</span></a>
             <h1 anvil:dom-node="title"></h1>
             <p class="cd-file" anvil:dom-node="file"></p>
           </div>
           <div class="cd-score">
-            <span class="os-stamp good" anvil:name="closed_stamp">Case closed</span>
+            <span class="os-stamp good" anvil:name="closed_stamp" data-fr="Dossier fermé">Case closed</span>
             <div><span class="os-label" anvil:dom-node="score_label"></span><span class="num" anvil:dom-node="score"></span><span class="muted small"> / 100</span></div>
             <anvil-component type="Button" name="reset_button" prop:text="Restart" prop:tooltip="Start this case again" prop:role='["btn", "btn-sm", "btn-ghost", "ic-refresh"]'></anvil-component>
           </div>
         </div>
+        <div class="osn-notice" anvil:name="notice"><i class="ic ic-info"></i><p anvil:dom-node="notice_text"></p><anvil-component type="Button" name="report_case_button" prop:text="Report this case" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component></div>
+        <section class="osn-theory" anvil:name="theory_part">
+          <h2 class="cd-h3" anvil:dom-node="theory_head"></h2>
+          <p anvil:dom-node="theory_ask"></p>
+          <p class="small muted" anvil:dom-node="theory_note"></p>
+          <div class="osn-theory-row" anvil:name="theory_choice">
+            <label class="ui-field"><span>I think that</span><anvil-component type="DropDown" name="theory_box" prop:include_placeholder="true" prop:placeholder="Choose"></anvil-component></label>
+            <label class="ui-field" anvil:name="sure_part"><span>How sure</span><anvil-component type="DropDown" name="sure_box" prop:items='["50", "60", "70", "80", "90", "100"]'></anvil-component></label>
+            <anvil-component type="Button" name="theory_button" prop:text="Write it down" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </div>
+          <div class="osn-trap" role="status" anvil:name="trap_result">
+            <p><b anvil:dom-node="trap_verdict"></b></p><p anvil:dom-node="trap_first"></p><p anvil:dom-node="trap_why"></p><p anvil:dom-node="trap_break"></p>
+            <a href="#academy" anvil:name="trap_lesson">The lesson about this trap <i class="ic ic-arrow"></i></a>
+          </div>
+        </section>
         <div class="cd">
           <div class="cd-col">
             <section class="ui-card cd-brief">
-              <div class="os-label">Briefing</div>
+              <div class="os-label" data-fr="Mandat">Briefing</div>
               <div class="who" anvil:dom-node="client"></div>
               <div anvil:dom-node="brief"></div>
-              <div class="os-label cd-ex-label">Exhibits <span class="cd-ex-hint">(click to search)</span></div>
+              <div class="os-label cd-ex-label"><span data-fr="Pièces">Exhibits</span> <span class="cd-ex-hint" data-fr="(cliquez pour chercher)">(click to search)</span></div>
               <anvil-component type="RepeatingPanel" name="exhibits_panel" prop:item_template="Osinty.Items.Exhibit" prop:role='["cd-ex"]'></anvil-component>
             </section>
             <section class="ui-card cd-qs">
-              <div class="ui-row between"><h2 class="cd-h3">Case questions</h2><span class="ui-badge" anvil:dom-node="q_count"></span></div>
-              <p class="small muted cd-qs-note">Short answers. Each hint costs 8 points, each wrong answer 4.</p>
+              <div class="ui-row between"><h2 class="cd-h3" data-fr="Questions">Case questions</h2><span class="ui-badge" anvil:dom-node="q_count"></span></div>
+              <p class="small muted cd-qs-note" data-fr="Réponses courtes. Un indice coûte 8 points, une erreur 4.">Short answers. Each hint costs 8 points, each wrong answer 4.</p>
               <anvil-component type="RepeatingPanel" name="questions_panel" prop:item_template="Osinty.Items.CaseQuestion"></anvil-component>
               <anvil-component type="Button" name="debrief_button" prop:text="Read the debrief" prop:role='["btn", "btn-sm", "ic-award", "cd-debrief"]'></anvil-component>
             </section>
           </div>
           <div class="cd-col">
+            <section class="osn-gates" anvil:name="gates_part">
+              <h2 class="cd-h3" data-fr="Droit et éthique">Law and ethics</h2>
+              <p class="small muted" data-fr="Avant certaines méthodes, vous décidez. Vos choix ont des conséquences dans ce dossier.">Before some methods, you decide. Your choices have consequences in this case.</p>
+              <anvil-component type="RepeatingPanel" name="gates_panel" prop:item_template="Osinty.Items.GateLine"></anvil-component>
+            </section>
             <div class="cd-term-wrap">
               <section class="cd-term" anvil:name="term">
                 <div class="bar"><i></i><i></i><i></i>OSINTY FIELD TERMINAL</div>
@@ -52,13 +72,37 @@
             </div>
             <section class="ui-card cd-notes">
               <details open anvil:dom-node="notes">
-                <summary><h2 class="cd-h3"><i class="ic ic-book"></i> Notebook</h2><span class="ui-badge" anvil:dom-node="notes_count"></span></summary>
+                <summary><h2 class="cd-h3"><i class="ic ic-book"></i> <span data-fr="Carnet">Notebook</span></h2><span class="ui-badge" anvil:dom-node="notes_count"></span></summary>
                 <anvil-component type="RepeatingPanel" name="notes_panel" prop:item_template="Osinty.Items.NoteDoc" prop:role='["cd-nlist"]'></anvil-component>
-                <div class="cd-empty" anvil:name="notes_empty">Everything you find lands here, so you never lose a lead.</div>
+                <div class="cd-empty" anvil:name="notes_empty" data-fr="Tout ce que vous trouvez arrive ici.">Everything you find lands here, so you never lose a lead.</div>
               </details>
             </section>
           </div>
         </div>
+
+        <section class="osn-desk-board" id="board">
+          <div class="osn-head"><h2 data-fr="Votre tableau de preuves">Your evidence board</h2>
+            <p class="muted" data-fr="Cotez chaque document épinglé et dites ce qu'il soutient. Une conclusion bien soutenue pend droit; une conclusion mince pend de travers; sans preuve, elle tombe sur le bureau.">Grade each pinned document and say what it supports. A well-held conclusion hangs level, a thin one hangs crooked, and one without evidence falls on the desk.</p></div>
+          <p class="osn-empty" anvil:name="board_empty"><i class="ic ic-pushpin"></i> <span data-fr="Épinglez un document trouvé pour commencer le tableau.">Pin a document you found to start the board.</span></p>
+          <div anvil:name="board_part">
+            <div class="osn-board">
+              <anvil-component type="Osinty.Components.BoardStage" name="stage"></anvil-component>
+              <div class="osn-beside">
+                <anvil-component type="RepeatingPanel" name="claims_panel" prop:item_template="Osinty.Items.ClaimLine" prop:role='["osn-claims"]'></anvil-component>
+                <p class="small muted" data-fr="Fil rouge : ce document soutient cette conclusion. Fil doré : ce document vous a mené à l'autre. La solidité est un repère d'apprentissage, pas une mesure scientifique : deux sources indépendantes valent mieux qu'une.">Red string: this document supports that conclusion. Brass thread: this find led to that one. The strength is a rule of thumb for learning, not a scientific measure: two independent sources beat one.</p>
+              </div>
+            </div>
+            <anvil-component type="RepeatingPanel" name="weigh_panel" prop:item_template="Osinty.Items.WeighRow" prop:role='["osn-weighs"]'></anvil-component>
+          </div>
+        </section>
+
+        <div anvil:name="report_part">
+          <details class="osn-fold" anvil:on-dom:toggle="self.report_toggle">
+            <summary><h2 data-fr="Rédiger le rapport">Write the report</h2><span class="small muted" data-fr="La réponse d'abord, avec des sources numérotées">Answer first, with numbered sources</span></summary>
+            <anvil-component type="Osinty.Components.ReportWriter" name="writer"></anvil-component>
+          </details>
+        </div>
+        <section class="osn-solution" anvil:name="solution_part"><h2>The way through</h2><div anvil:dom-node="solution"></div></section>
       </div>
     </div>
   </anvil-block>

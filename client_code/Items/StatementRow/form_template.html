@@ -1,0 +1,10 @@
+<div class="osn-line">
+  <anvil-component type="TextBox" name="text_box" prop:role='["osn-line-text"]'></anvil-component>
+  <div class="osn-line-tools">
+    <anvil-component type="DropDown" name="kind"></anvil-component>
+    <anvil-component type="DropDown" name="conf"></anvil-component>
+    <div class="osn-chips" role="group" aria-label="Sources" anvil:dom-node="cites"></div>
+    <anvil-component type="Button" name="remove_button" prop:text="Remove" prop:role='["btn", "btn-sm", "btn-ghost", "btn-icon", "ic-trash"]'></anvil-component>
+  </div>
+  <p class="osn-warn" role="status" anvil:dom-node="warn"></p>
+</div>

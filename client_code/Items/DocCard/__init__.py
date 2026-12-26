@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import DocCardTemplate
-from ... import os_kit
+from ... import french, os_kit
 
 
 class DocCard(DocCardTemplate):
@@ -20,9 +20,9 @@ class DocCard(DocCardTemplate):
         if doc.get("date"):
             bits.append(os_kit.esc(doc["date"]))
         if item.get("new"):
-            bits.append('<span class="new">new</span>')
+            bits.append('<span class="new">%s</span>' % french.tr(host.lang, "new"))
         if doc.get("pinned"):
-            bits.append('<span class="cd-pinmark">pinned</span>')
+            bits.append('<span class="cd-pinmark">%s</span>' % french.tr(host.lang, "pinned"))
         n["icon"].className = "ic ic-" + os_kit.SRC_ICON.get(doc["src"], "search")
         n["src"].innerHTML = " · ".join(bits)
         n["title"].textContent = doc["title"]
@@ -33,7 +33,7 @@ class DocCard(DocCardTemplate):
         n["body"].innerHTML = os_kit.md(doc["body"])
         n["body"].onclick = self._body_click
         self.card.classes["pinned"] = bool(doc.get("pinned"))
-        self.pin_button.text = "Unpin" if doc.get("pinned") else "Pin as evidence"
+        self.pin_button.text = french.tr(host.lang, "Unpin" if doc.get("pinned") else "Pin as evidence")
 
     def _body_click(self, event):
         code = event.target.closest("code")

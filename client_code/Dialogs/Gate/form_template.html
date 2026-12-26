@@ -1,0 +1,16 @@
+<div class="ui osn-gate">
+  <h2 anvil:dom-node="title"></h2>
+  <p class="osn-ask" anvil:dom-node="ask"></p>
+  <dl class="osn-three">
+    <div><dt data-fr="Est-ce permis ici?">Allowed here?</dt><dd anvil:dom-node="f1"></dd></div>
+    <div><dt data-fr="Est-ce juste pour cette personne?">Fair to this person?</dt><dd anvil:dom-node="f2"></dd></div>
+    <div><dt data-fr="Est-ce proportionné?">Proportionate?</dt><dd anvil:dom-node="f3"></dd></div>
+  </dl>
+  <div class="osn-options" role="group" aria-label="Your decision" anvil:dom-node="options"></div>
+  <div class="osn-result" role="status" anvil:name="result"><b data-fr="Ce qui arrive">What happens</b><p anvil:dom-node="what"></p><p class="small" anvil:dom-node="why"></p><p class="small muted" anvil:dom-node="cost"></p></div>
+  <details class="osn-law" anvil:name="law_part"><summary data-fr="Ce que dit le droit, avec les sources officielles">What the law says, with official sources</summary>
+    <ul anvil:dom-node="law"></ul>
+    <p class="small muted" data-fr="Information générale, pas un avis juridique. Le droit change d'un pays, d'un État et d'une province à l'autre. Sources consultées le 26 décembre 2026.">General information, not legal advice. The law differs per country, state and province. Sources opened on 26 December 2026.</p>
+  </details>
+  <div class="ui-row end"><anvil-component type="Button" name="close_button" prop:text="Continue" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+</div>

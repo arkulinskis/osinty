@@ -54,14 +54,14 @@ def _side(deg):
 class View:
     """x = metres east, y = metres north of the post, z = metres up. The camera stands south of the square, above eye level."""
 
-    def __init__(self, back=9.5, high=4.6, focal=640.0, look=0.40):
-        self.back, self.high, self.focal, self.cos, self.sin = back, high, focal, math.cos(look), math.sin(look)
+    def __init__(self, back=9.5, high=4.6, focal=620.0, look=0.37, mid=258):
+        self.back, self.high, self.focal, self.mid, self.cos, self.sin = back, high, focal, mid, math.cos(look), math.sin(look)
 
     def at(self, x, y, z=0.0):
         d, u = y + self.back, z - self.high
         depth = max(0.35, d * self.cos - u * self.sin)
         up = d * self.sin + u * self.cos
-        return W / 2 + self.focal * x / depth, 205 - self.focal * up / depth
+        return W / 2 + self.focal * x / depth, self.mid - self.focal * up / depth
 
     def poly(self, pts, style):
         return '<polygon points="%s" %s/>' % (" ".join("%.1f,%.1f" % self.at(*p) for p in pts), style)
@@ -129,8 +129,8 @@ def _shadow(v, tip, style='fill="#1d1a17" fill-opacity="0.55"'):
 
 
 def _rose(v):
-    """North on the ground: the far side of the square."""
-    x, y = v.at(0, 6.4, 0)
+    """North, painted on the ground: it points to the far side of the square."""
+    x, y = v.at(-3.4, -2.2, 0)
     return '<g transform="translate(%.1f %.1f)"><path d="M0 -13 L7 7 L0 2 L-7 7 Z" fill="#8f1d21"/><text y="22" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#1d1a17">N</text></g>' % (x, y)
 
 
@@ -139,7 +139,7 @@ def _make_shadow(rng):
     town = rng.choice(TOWNS)
     for _ in range(500):
         lat, day = rng.choice([38, 42, 45, 48, 51, 54]), rng.randrange(60, 300)
-        hours = [h for h in range(7, 18) if sun(lat, day, h)[0] > 14]
+        hours = [h for h in range(7, 18) if sun(lat, day, h)[0] > 14 and abs(shadow_tip(*sun(lat, day, h))[0]) > 0.7]
         if len(hours) < 5:
             continue
         pick = sorted(rng.sample(hours, 4))
@@ -168,8 +168,8 @@ def _make_shadow(rng):
             "table": {"head": ["Time", "Shadow length", "Shadow falls to the"], "rows": [["%02d:00" % r["hour"], "%.1f m" % r["length"], "%s (%d°)" % (r["to"], r["deg"])] for r in table]},
             "sun": [[r["hour"], r["length"], r["deg"]] for r in table], "options": ["%02d:00" % h for h in pick], "right": pick.index(right),
             "claimed": pick.index(claimed), "svg": draw, "proof": lambda: draw(proof),
-            "why": "The shadow is %.1f m long and falls to the %s. On %s at latitude %d° north that happens at %02d:00. At %02d:00, the time in the caption, it would be %.1f m to the %s: the red outline."
-                   % (row["length"], row["to"], when, lat, right, claimed, bad["length"], bad["to"])}
+            "why": "The shadow is %.1f m long and falls to the %s (%d°). On %s at latitude %d° north that happens at %02d:00. At %02d:00, the time in the caption, it would be %.1f m to the %s (%d°): the red outline."
+                   % (row["length"], row["to"], row["deg"], when, lat, right, claimed, bad["length"], bad["to"], bad["deg"])}
 
 
 TRAITS = {"plate": ("Number plates", ["yellow", "white", "blue"]), "line": ("Middle of the road", ["white dashes", "yellow double line"]),
@@ -192,7 +192,7 @@ def _make_signs(rng):
     houses = rng.randrange(10 ** 6)
 
     def draw(mark=""):
-        v = View(back=8.0, high=2.6, focal=560.0, look=0.16)
+        v = View(back=8.0, high=2.6, focal=560.0, look=0.16, mid=205)
         out = [_houses(v, random.Random(houses), 9.0), v.poly([(-22, -6, 0), (22, -6, 0), (22, 9, 0), (-22, 9, 0)], 'fill="#a99c80"'),
                v.poly([(-2.6, -6, 0), (2.6, -6, 0), (2.6, 9, 0), (-2.6, 9, 0)], 'fill="#4a4743"')]
         if "line" in shown:
@@ -227,7 +227,7 @@ def _make_signs(rng):
 
     def proof():
         ring = {"plate": (0, 0), "line": (0, 0), "pole": (0, 0), "sign": (0, 0)}
-        v = View(back=8.0, high=2.6, focal=560.0, look=0.16)
+        v = View(back=8.0, high=2.6, focal=560.0, look=0.16, mid=205)
         px, py = v.at(1.35, -2.0, 0)
         ring = {"plate": (px, py - 38, 40), "line": (*v.at(0, -3.4, 0), 42), "pole": (*v.at(-4.0, 1.0, 1.8), 46), "sign": (*v.at(3.7, 1.0, 2.5), 48)}[odd]
         return draw('<circle cx="%.1f" cy="%.1f" r="%d" fill="none" stroke="#c0262d" stroke-width="5"/>' % ring)
@@ -263,7 +263,7 @@ def _make_weather(rng):
         if look[0] == "wet":
             out += ['<ellipse cx="%.1f" cy="%.1f" rx="%d" ry="%d" fill="#a9c0cc" fill-opacity=".75"/>' % (*v.at(x, y, 0), r, r // 4) for x, y, r in ((-3.2, 0.5, 62), (2.6, -1.6, 88), (4.4, 2.8, 46), (-1.4, 3.6, 40))]
         if look[2] == "sun":
-            out.append(_shadow(v, (-1.9, 1.7)))
+            out.append(_shadow(v, (-3.6, 6.2)))
         out.append(_rose(v))
         (x, y0), (_x, y1) = v.at(0, 0, 0), v.at(0, 0, 3.6)
         out.append('<ellipse cx="%.1f" cy="%.1f" rx="12" ry="5" fill="#2b2521"/><rect x="%.1f" y="%.1f" width="7" height="%.1f" fill="#4b443c"/>' % (x, y0, x - 3.5, y1, y0 - y1))
@@ -277,15 +277,15 @@ def _make_weather(rng):
 
     def proof():
         v = View()
-        spot = [(*v.at(2.6, -1.6, 0), 60), (*v.at(0, 0, 3.0), 74), (*v.at(-1.1, 1.0, 0), 62)][odd]
+        spot = [(*v.at(2.6, -1.6, 0), 60), (*v.at(0, 0, 3.0), 74), (*v.at(-1.6, 2.7, 0), 62)][odd]
         return draw('<circle cx="%.1f" cy="%.1f" r="%d" fill="none" stroke="#c0262d" stroke-width="5"/>' % spot)
     seen = [{"dry": "The ground is dry", "wet": "The ground is wet", "snow": "Snow lies on the ground"}[look[0]],
             {"west": "the flag points east, so the wind comes from the west", "east": "the flag points west, so the wind comes from the east", "calm": "the flag hangs down"}[look[1]],
             {"sun": "the pole throws a shadow", "cloud": "nothing throws a shadow"}[look[2]]]
-    return {"title": "Which day was it?", "claim": "\"%s, the square at noon on %s.\"" % (town, days[claimed]),
+    return {"title": "Which day was it?", "claim": "\"%s, the square at 10:00 on %s.\"" % (town, days[claimed]),
             "ask": "The weather station keeps a log. On which day was this picture made?",
             "clue": "Look at the ground, the flag and the light. Wind is named after where it comes from. North is at the far side of the square.",
-            "table": {"head": ["Day, 12:00", "Rain or snow", "Wind", "Sky"], "rows": [[days[i], says[g], w if w == "calm" else "from the " + w, "clear" if s == "sun" else "overcast"] for i, (g, w, s) in enumerate(log)]},
+            "table": {"head": ["Day, 10:00", "Rain or snow", "Wind", "Sky"], "rows": [[days[i], says[g], w if w == "calm" else "from the " + w, "clear" if s == "sun" else "overcast"] for i, (g, w, s) in enumerate(log)]},
             "options": days, "right": right, "claimed": claimed, "svg": draw, "proof": proof,
             "why": "%s, %s, and %s. Only %s fits all three. On %s, the day in the caption, the %s was different: see the red circle." % (*seen, days[right], days[claimed], names[odd])}
 

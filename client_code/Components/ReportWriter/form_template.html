@@ -1,0 +1,28 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Report writer
+  group: Osinty
+help_text: |
+  A short report with numbered sources, facts apart from assessments, and a check of the stated confidence. set(...).
+---
+<div class="osn-report">
+  <label class="ui-field"><span data-fr="La réponse, en une ou deux phrases. Elle vient en premier.">The answer, in one or two sentences. It comes first.</span><anvil-component type="TextArea" name="answer_box" prop:height="72"></anvil-component></label>
+  <div>
+    <b data-fr="Ce qui la soutient">What supports it</b>
+    <p class="small muted" data-fr="Un fait se lit dans une source. Une appréciation est votre jugement : dites à quel point vous êtes sûr. Cliquez sur un numéro pour citer la source.">A fact can be read in a source. An assessment is your judgement: say how sure you are. Click a number to cite the source.</p>
+    <anvil-component type="RepeatingPanel" name="lines_panel" prop:item_template="Osinty.Items.StatementRow" prop:role='["osn-lines"]'></anvil-component>
+    <anvil-component type="Button" name="add_button" prop:text="Add a line" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+  </div>
+  <div class="osn-two">
+    <label class="ui-field"><span data-fr="Ce qu'on ne sait pas">What isn't known</span><anvil-component type="TextArea" name="unknown_box" prop:height="84"></anvil-component></label>
+    <label class="ui-field"><span data-fr="La meilleure autre explication, et pourquoi vous l'écartez">The best other explanation, and why you set it aside</span><anvil-component type="TextArea" name="other_box" prop:height="84"></anvil-component></label>
+  </div>
+  <div class="osn-sources"><b>Sources</b><ol anvil:dom-node="sources"></ol><p class="small muted" anvil:name="no_sources" data-fr="Rien à citer pour l'instant.">Nothing to cite yet.</p></div>
+  <div class="ui-row">
+    <anvil-component type="Button" name="save_button" prop:text="Save the report" prop:role='["btn", "btn-primary"]'></anvil-component>
+    <anvil-component type="Button" name="copy_button" prop:text="Copy as text" prop:role='["btn", "ic-copy"]'></anvil-component>
+    <anvil-component type="Button" name="print_button" prop:text="Print or save as PDF" prop:role='["btn", "ic-print"]'></anvil-component>
+  </div>
+</div>

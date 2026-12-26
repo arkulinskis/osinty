@@ -2,7 +2,7 @@ from anvil import *
 from anvil.js import window
 
 from ._anvil_designer import CaseQuestionTemplate
-from ... import state
+from ... import french, state
 
 
 class CaseQuestion(CaseQuestionTemplate):
@@ -12,6 +12,7 @@ class CaseQuestion(CaseQuestionTemplate):
     def __init__(self, **properties):
         super().__init__(**properties)
         q, n = self.item, self.dom_nodes
+        lang = q["host"].lang
         n["num"].textContent = "Q%d" % q["n"]
         n["text"].textContent = q["text"]
         solved = bool(q.get("answer"))
@@ -19,10 +20,12 @@ class CaseQuestion(CaseQuestionTemplate):
         self.open_part.visible = not solved
         n["answer"].textContent = q.get("answer") or ""
         self.hint_button.visible = bool(q["hints_left"])
-        self.hint_button.text = "Hint (%d left)" % q["hints_left"]
+        self.hint_button.text = french.tr(lang, "Hint (%d left)") % q["hints_left"]
+        self.submit_button.text = french.tr(lang, "Submit")
+        self.answer_box.placeholder = french.tr(lang, "Your answer")
         self.no_hints.visible = not q["hints_left"]
         self.hints_panel.items = [{"n": i + 1, "text": h} for i, h in enumerate(q["hints"])]
-        for k, v in (("aria-label", "Answer to question %d" % q["n"]), ("autocomplete", "off"), ("spellcheck", "false"), ("maxlength", "80")):
+        for k, v in (("aria-label", ("Réponse à la question %d" if lang == "fr" else "Answer to question %d") % q["n"]), ("autocomplete", "off"), ("spellcheck", "false"), ("maxlength", "80")):
             state.set_control_attr(self.answer_box, k, v)
 
     @handle("answer_box", "pressed_enter")
