@@ -21,10 +21,9 @@
   }
   async function search(source, words) {
     (await until(() => button(new RegExp('^\\s*' + source, 'i'), '.cd-srcs'), source)).click();
-    const n = $$('.cd-log > *').length;
-    type($('.cd-q input, input.cd-q, .anvil-role-cd-q input, input[type=search]'), words);
+    type($('.cd-search input'), words);
     button(/^\s*Run/).click();
-    await until(() => $$('.cd-log > *').length > n, 'the answer to ' + words);
+    await until(() => $('.cd-log').textContent.includes(words) && $$('.cd-results button').length, 'the answer to ' + words);
     await sleep(900);
   }
   try {

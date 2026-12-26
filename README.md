@@ -12,9 +12,23 @@ Built on [Anvil](https://anvil.works).
 
 ## What it does
 
-**For everyone:** a noir landing page (corkboard hero, how it works, the 14 modules, a terminal teaser, the code of
-conduct, FAQ), sign-up with email and password or Google, feedback through Prepsto ("Submit feedback" in the footer and menu opens its panel), and the
+**For everyone:** a noir landing page (the 3D evidence board with an example to take apart, what is open without an
+account, the 14 modules, classes, the code of conduct, FAQ), sign-up with email and password or Google, feedback through Prepsto ("Submit feedback" in the footer and menu opens its panel), and the
 Privacy & Terms page (footer link, `#legal`).
+
+**Open without an account (since 2026-12-26):**
+- **Newsroom** (`#newsroom/<id>`): three invented viral claims against a deadline; every check costs minutes; publish, correct or hold.
+- **Verify the picture** (`#pictures`): three drawn pictures a day (shadow, signs, weather) and endless practice. `Pictures.py` draws them; the sun is computed.
+- **Protect yourself** (`#protect`): help for someone being stalked first, then the traces a researcher leaves, own exposure and a quiz. It never explains how to find anybody.
+- **French** (`#fr`): three cases and a law module for Quebec, written in French. The page says what is not in French.
+
+**Classes and own cases:**
+- **Class** (`#class`): students join by code under a name they choose. The console (`#class/<id>`) shows students by tasks, live; one student's board, decisions,
+  trail and report with four marks on the reasoning. `Classroom.py`. Free: one class of 5. Instructor licence ($49 once, `lifetime_config.py`): 20 classes of 60 + own cases.
+- **Build a case** (`#studio`): fictional by rule, a map of the way to every clue, private to the author's classes, report button, removal in `#admin/cases`. No public gallery.
+
+**In every case:** a law and ethics decision before some methods (`gates_content.py`), an evidence board in 3D (`os-nd.js`, `evidence.py`), a report
+writer, thinking traps (`cases_bias.py`), a case of the month until March 2027 (`cases_season.py`). Answers, solutions and the season's future cases never reach the browser.
 
 **For agents (members):**
 - **The Office** (`#home`): rank shield + XP bar, streak, the daily briefing memo (a tip a day; "sign" it for +5 XP once

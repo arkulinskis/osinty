@@ -1326,6 +1326,7 @@ anvil-dropzone { display: contents; }
 .osn-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 44px; }
 .osn-textlink { appearance: none; background: none; border: 0; padding: 0; min-height: 0; font: inherit; color: var(--c-brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .osn-empty { color: var(--c-muted); border: 1px dashed var(--c-line); border-radius: var(--radius); padding: 18px; }
+.osn-story-t { padding-top: 6px; }
 .osn-notice, .osn-rule { display: flex; gap: 12px; align-items: flex-start; background: var(--c-warn-soft); color: var(--c-ink); border-radius: var(--radius); padding: 12px 16px; margin: 0 0 18px; }
 .osn-notice > .ic { flex: none; margin-top: 3px; color: var(--c-warn); }
 .osn-notice > p { margin: 0; flex: 1; }
@@ -1335,8 +1336,8 @@ anvil-dropzone { display: contents; }
 .osn-quote { background: var(--c-surface-2); border-radius: var(--radius-sm); padding: 10px 14px; margin: 10px 0; }
 
 /* rows that lead somewhere */
-.osn-row { border-bottom: 1px solid var(--c-line); }
-.nd-rows > .osn-row-link, .osn-row > .osn-row-link { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 14px 4px; color: var(--c-ink); text-decoration: none; }
+.osn-row { display: block; border-bottom: 1px solid var(--c-line); }
+a.osn-row-link.osn-row-link { display: flex; justify-content: space-between; gap: 18px; align-items: center; padding: 14px 4px; color: var(--c-ink); text-decoration: none; }
 .osn-row-link > span { display: grid; gap: 3px; min-width: 0; }
 .osn-row-link b { font: 400 1.14rem/1.25 var(--font-display); }
 .osn-row-link > .ic { flex: none; width: 18px; height: 18px; color: var(--c-brand); transition: transform var(--dur-fast) var(--ease-out); }
@@ -1435,6 +1436,8 @@ anvil-dropzone { display: contents; }
 .osn-assign { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; padding: 18px 0; border-block: 1px solid var(--c-line); margin-bottom: 20px; }
 .osn-assign h2 { flex: 0 0 100%; margin: 0; }
 .osn-assign .ui-field { flex: 0 1 190px; } .osn-assign .osn-grow { flex: 1 1 240px; }
+.osn-page .anvil-datepicker input, .osn-page .anvil-datepicker .form-control { background: var(--c-surface); color: var(--c-ink); border: 1px solid var(--c-line); border-radius: var(--radius-sm); min-height: 46px; box-shadow: none; }
+.osn-page .anvil-datepicker .input-group-addon { background: transparent; color: var(--c-muted); border: 0; }
 .osn-scroll { overflow-x: auto; max-width: 100%; }
 .osn-scroll:empty { display: none; }
 .osn-grid, .osn-table { border-collapse: collapse; width: 100%; background: var(--c-surface); color: var(--c-ink); }
@@ -1497,7 +1500,7 @@ anvil-dropzone { display: contents; }
 .osn-print svg { display: block; width: 100%; height: auto; }
 .osn-picture figcaption { padding: 14px 6px 16px; font: 400 1.1rem/1.4 var(--font-display); }
 .osn-ref { display: flex; flex-wrap: wrap; gap: 24px 40px; padding-top: 26px; }
-.osn-ref > .osn-scroll { flex: 1 1 340px; } .osn-table { width: auto; min-width: min(100%, 320px); }
+.osn-ref > .osn-scroll { flex: 0 1 auto; } .osn-table { width: auto; min-width: min(100%, 320px); }
 .osn-sun { flex: 0 1 250px; } .osn-sun svg { width: 220px; max-width: 100%; display: block; }
 .osn-sun label { display: grid; gap: 8px; font-weight: 600; } .osn-sun input { width: 100%; accent-color: var(--c-brand); }
 
@@ -1524,8 +1527,8 @@ anvil-dropzone { display: contents; }
 .osn-hero-l { color: #d9c9a8; font-size: 1.12rem; line-height: 1.55; max-width: 34em; margin: 0 0 24px; }
 .osn-hero .ui-btn.primary { background: #c0392f; border-color: #c0392f; color: #fff7ea; }
 .osn-hero .ui-btn:not(.primary) { background: transparent; color: #f1e6d0; border-color: #a08c70; }
-.osn-hero-b { grid-row: span 2; min-width: 0; }
-.osn-hero-b .osn-stage { height: clamp(420px, 48vw, 640px); }
+.osn-hero-b { grid-row: span 2; min-width: 0; align-self: start; }
+.osn-hero-b .osn-stage { height: clamp(420px, 50vw, 680px); background: #1d1714; }
 .osn-try { display: grid; gap: 14px; align-self: start; }
 .osn-try-q { display: grid; gap: 4px; } .osn-try-q span { color: #c9b896; font-size: .95rem; }
 .osn-try .osn-chip { background: transparent; color: #d9c9a8; border-color: #7d6a52; text-decoration: line-through; }
@@ -1555,6 +1558,7 @@ anvil-dropzone { display: contents; }
   .osn-marking { position: static; }
 }
 @media (max-width: 720px) {
+  .osn-hero .lp-cta .ui-btn { padding-inline: 18px; font-size: .98rem; }
   .osn-two, .osn-desk, .osn-cols, .osn-lines-help, .osn-three, .osn-weigh, .osn-how { grid-template-columns: minmax(0, 1fr); }
   .osn-doors > section + section { border-left: 0; padding-left: 0; border-top: 1px solid var(--c-line); padding-top: 22px; }
   .osn-defs > div, .osn-claim { grid-template-columns: minmax(0, 1fr); }

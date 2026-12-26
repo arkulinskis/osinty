@@ -11,7 +11,7 @@ class ClassAttending(ClassAttendingTemplate):
         super().__init__(**properties)
         c, n = self.item, self.dom_nodes
         n["name"].textContent = c["name"]
-        n["who"].textContent = "Instructor: %s. The class sees you as \"%s\"." % (c["teacher"], c["as"])
+        n["who"].textContent = "Instructor: %s. They see you as \"%s\"." % (c["teacher"], c["as"])
         self.tasks_panel.items = [dict(t, criteria=c["criteria"]) for t in c["tasks"]]
         self.no_tasks.visible = not c["tasks"]
 

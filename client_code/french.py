@@ -9,7 +9,7 @@ from . import os_kit
 
 FR = {
     "Pin as evidence": "Épingler au tableau", "Unpin": "Retirer", "new": "nouveau", "pinned": "épinglé", "Run": "Chercher", "Submit": "Répondre",
-    "Your answer": "Votre réponse", "Hint (%d left)": "Indice (%d restant)", "Restart": "Recommencer", "Read the debrief": "Lire le bilan",
+    "Your answer": "Votre réponse", "Hint (%d left)": "Indices restants : %d", "Restart": "Recommencer", "Read the debrief": "Lire le bilan",
     "Best score": "Meilleur résultat", "Score if you crack it now": "Résultat si vous terminez maintenant", "Training score": "Résultat d'entraînement",
     "Ready. Pick a source, type a query, press Run.": "Prêt. Choisissez une source, écrivez une recherche, puis Chercher.",
     "no results. Try other keywords, a different source, or something you found earlier.": "aucun résultat. Essayez d'autres mots, une autre source, ou un indice déjà trouvé.",
