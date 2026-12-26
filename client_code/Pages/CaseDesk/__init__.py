@@ -54,6 +54,8 @@ class CaseDesk(CaseDeskTemplate):
         self.guest = not state.me() and self.case_id in GUEST_CASES
         self.trial: dict = trial_for(self.case_id) if self.guest else {}
         self.guest_bar.visible = self.guest
+        self.sure_box.items = [("%d%%" % x, x) for x in (50, 60, 70, 80, 90, 100)]
+        self.sure_box.selected_value = 70
         for k, v in (("aria-label", "Search query"), ("autocomplete", "off"), ("spellcheck", "false"), ("maxlength", "120")):
             state.set_control_attr(self.query_box, k, v)
         d = anvil.server.call("try_case", self.trial, self.case_id) if self.guest else anvil.server.call("get_case", self.case_id)
@@ -214,10 +216,6 @@ class CaseDesk(CaseDeskTemplate):
             self.trap_lesson.visible = bool(th.get("lesson"))
             if th.get("lesson"):
                 state.set_attr(self.trap_lesson, "href", router.href("academy", th["lesson"]))
-
-    @handle("sure_box", "change")
-    def sure_box_change(self, **event_args):
-        pass
 
     @handle("theory_button", "click")
     def theory_button_click(self, **event_args):

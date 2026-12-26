@@ -1,9 +1,8 @@
 from anvil import *
 import anvil.js
-from anvil.js import window
 
 from ._anvil_designer import WeighRowTemplate
-from ... import evidence, french, state
+from ... import evidence, french, os_kit, state
 
 
 class WeighRow(WeighRowTemplate):
@@ -26,7 +25,7 @@ class WeighRow(WeighRowTemplate):
         state.set_control_attr(self.letter, "aria-label", ("Fiabilité de la source : " if lang == "fr" else "Reliability of the source: ") + i["doc"]["title"])
         state.set_control_attr(self.number, "aria-label", ("Crédibilité du contenu : " if lang == "fr" else "Credibility of the content: ") + i["doc"]["title"])
         for q in i["questions"]:
-            b = window.document.createElement("button")
+            b = os_kit.make("button")
             b.type, b.className, b.textContent = "button", "osn-chip" + (" on" if q["id"] in i["links"] else ""), "Q%d" % q["n"] if q["id"] != "trap" else "?"
             b.title = q["text"]
             b.setAttribute("aria-pressed", "true" if q["id"] in i["links"] else "false")

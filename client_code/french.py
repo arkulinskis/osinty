@@ -5,6 +5,8 @@
 """
 import anvil.js
 
+from . import os_kit
+
 FR = {
     "Pin as evidence": "Épingler au tableau", "Unpin": "Retirer", "new": "nouveau", "pinned": "épinglé", "Run": "Chercher", "Submit": "Répondre",
     "Your answer": "Votre réponse", "Hint (%d left)": "Indice (%d restant)", "Restart": "Recommencer", "Read the debrief": "Lire le bilan",
@@ -33,5 +35,5 @@ def tr(lang, text):
 
 def apply(component):
     root = anvil.js.get_dom_node(component)
-    for el in list(root.querySelectorAll("[data-fr]")):
+    for el in os_kit.nodes(root, "[data-fr]"):
         el.textContent = el.getAttribute("data-fr")

@@ -89,9 +89,16 @@ class Home(HomeTemplate):
             n["nc_title"].textContent = "All cases closed"
             n["nc_text"].textContent = "Replay any file to beat your best score."
 
+        season = d.get("season")
+        self.season_row.visible = bool(season)
+        if season:
+            n["s_title"].textContent = season["title"]
+            n["s_text"].textContent = "%s Open for full XP until the end of %s." % (season["teaser"], state.month_year(season["month"]))
+            state.set_attr(self.s_link, "href", router.href("cases", season["id"]))
+
         inv = d["investigations"]
         n["inv_open"].textContent = str(inv["open"])
-        n["inv_text"].textContent = ("%s out of %d. Pin leads, tie red strings, print the report." % (state.plural(inv["open"], "open investigation"), inv["total"])
+        n["inv_text"].textContent = ("%s in all. Pin leads, tie red strings, write the report." % state.plural(inv["total"], "investigation")
                                      if inv["total"] else "Your own investigations live here: leads, a corkboard, a checklist and a printable report.")
 
         earned = len([b for b in d["badges"] if b["earned"]])

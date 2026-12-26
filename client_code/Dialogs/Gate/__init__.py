@@ -1,6 +1,5 @@
 from anvil import *
 import anvil.js
-from anvil.js import window
 
 from ._anvil_designer import GateTemplate
 from ... import french, os_kit
@@ -13,7 +12,8 @@ class Gate(GateTemplate):
 
     def __init__(self, gate=None, lang="en", decide=None, **properties):
         super().__init__(**properties)
-        self._gate, self._lang, self._decide = gate, lang, decide
+        self._gate: dict = gate or {}
+        self._lang, self._decide = lang, decide or (lambda option: None)
         if lang == "fr":
             french.apply(self)
             self.close_button.text = "Fermer"
@@ -30,7 +30,7 @@ class Gate(GateTemplate):
         self.law_part.visible = bool(g["law"])
         n["options"].innerHTML = ""
         for o in g["options"]:
-            b = window.document.createElement("button")
+            b = os_kit.make("button")
             b.type, b.className, b.textContent = "button", "osn-option" + (" on" if o["id"] == g["choice"] else ""), o["text"]
             b.disabled = bool(g["done"])
             b.onclick = anvil.js.report_exceptions(lambda e, oid=o["id"]: self._pick(oid))

@@ -1,0 +1,14 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Quick quiz
+  group: Osinty
+help_text: |
+  A short quiz graded by the server. open(quiz_id).
+---
+<div class="osn-quiz">
+  <anvil-component type="RepeatingPanel" name="quiz_panel" prop:item_template="Osinty.Items.QuizQuestion"></anvil-component>
+  <p role="status" anvil:name="result"><b anvil:dom-node="score"></b></p>
+  <anvil-component type="Button" name="hand_button" prop:text="Check my answers" prop:role='["btn", "btn-primary"]'></anvil-component>
+</div>

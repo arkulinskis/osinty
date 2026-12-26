@@ -86,7 +86,7 @@ class ReportWriter(ReportWriterTemplate):
         used = {x for s in d["statements"] for x in s["docs"]}
         cited = [s for s in self._sources if s["id"] in used]
         if cited:
-            out += ["", "## " + H[5]] + ["[%d] %s%s%s" % (s["n"], s["label"], (", " + s["url"]) if s.get("url") else "", (" (%s)" % s["grade"]) if s["grade"] else "") for s in cited]
+            out += ["", "## " + H[5]] + ["[%d] %s%s%s" % (s["n"], s["label"], (", %s" % s["url"]) if s.get("url") else "", (" (%s)" % s["grade"]) if s["grade"] else "") for s in cited]
         return "\n".join(out) + "\n"
 
     @handle("copy_button", "click")
@@ -96,7 +96,8 @@ class ReportWriter(ReportWriterTemplate):
     @handle("print_button", "click")
     def print_button_click(self, **event_args):
         """Print only this report: the sheet is built from the text and shown to the printer alone."""
-        sheet = window.document.getElementById("osn-print") or window.document.createElement("article")
+        sheet = window.get("document").getElementById("osn-print") or os_kit.make("article")
+        body = window.get("document").body
         sheet.id = "osn-print"
         parts = []
         for line in self.text().split("\n"):
@@ -110,7 +111,7 @@ class ReportWriter(ReportWriterTemplate):
             elif t:
                 parts.append("<p>%s</p>" % t)
         sheet.innerHTML = "".join(parts) + "<p class='foot'>%s</p>" % os_kit.today_long()
-        window.document.body.appendChild(sheet)
-        window.document.body.classList.add("osn-printing")
+        body.appendChild(sheet)
+        body.classList.add("osn-printing")
         window.print()
-        window.setTimeout(lambda: window.document.body.classList.remove("osn-printing"), 400)
+        window.setTimeout(lambda: body.classList.remove("osn-printing"), 400)

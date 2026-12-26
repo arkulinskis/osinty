@@ -1,0 +1,41 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <header class="osn-lead"><h1>Protect yourself</h1>
+        <p>Everything you learn here about reading traces also applies to yours. Leave fewer of them, and make it harder to be found.</p></header>
+
+      <section class="osn-help nd-solid" id="help">
+        <div class="ui-row between"><h2>Is someone following, watching or frightening you?</h2><button type="button" class="ui-btn primary" anvil:on-dom:click="self.leave_click">Leave this page now</button></div>
+        <p><b>In danger right now: call 911</b> in Canada and the United States, 999 in the United Kingdom, or your local emergency number.</p>
+        <ul>
+          <li><b>Use a device they can't get to.</b> If you think your phone or computer is watched, read this and make calls from a library computer, a friend's phone or a new one.</li>
+          <li><b>Talk before you block, confront or change everything.</b> A sudden change can make some people escalate. A trained adviser helps you choose the order that is safest for you.</li>
+          <li><b>Keep the evidence.</b> Don't delete messages. Note the date, time, what happened and who saw it, and keep a copy where they can't reach it. Some apps tell the other person when you take a screenshot; a photo from another device doesn't.</li>
+          <li><b>You don't have to prove anything first.</b> These services listen without a police report.</li>
+        </ul>
+        <div class="osn-lines-help">
+          <p><b>Québec</b> <a href="https://sosviolenceconjugale.ca/" target="_blank" rel="noopener">SOS violence conjugale</a>, day and night: <a href="tel:+18003639010">1 800 363-9010</a>, text <a href="sms:+14386011211">438 601-1211</a>. <a href="https://cavac.qc.ca/" target="_blank" rel="noopener">CAVAC</a>, for any victim of crime, free and confidential: <a href="tel:+18665322822">1 866 532-2822</a>.</p>
+          <p><b>Rest of Canada</b> <a href="https://www.justice.gc.ca/eng/cj-jp/victims-victimes/prov.html" target="_blank" rel="noopener">Victim services in your province or territory</a>.</p>
+          <p><b>United States</b> <a href="https://www.thehotline.org/resources/stalking/" target="_blank" rel="noopener">National Domestic Violence Hotline</a>: <a href="tel:+18007997233">1-800-799-7233</a>, or text START to 88788.</p>
+          <p><b>United Kingdom</b> <a href="https://www.suzylamplugh.org/" target="_blank" rel="noopener">National Stalking Helpline</a>: <a href="tel:+448088020300">0808 802 0300</a>.</p>
+        </div>
+        <p class="small muted">Numbers checked on 26 December 2026. "Leave this page now" opens Wikipedia. Osinty doesn't record what you read here, but your browser history does.</p>
+      </section>
+
+      <section class="osn-two osn-sec">
+        <div><h2>What do you leave behind when you research?</h2><div class="osn-ticks" anvil:dom-node="traces"></div></div>
+        <div><h3>What it can give away</h3><ul class="osn-given" aria-live="polite" anvil:dom-node="given"></ul>
+          <p class="small muted">Example: <a href="https://www.linkedin.com/help/linkedin/answer/a567226" target="_blank" rel="noopener">LinkedIn's own page on private mode</a> says what others see when you view a profile.</p></div>
+      </section>
+
+      <section class="osn-sec">
+        <div class="ui-row between"><h2>Make yourself harder to find</h2><span class="small muted" role="status" anvil:dom-node="count"></span></div>
+        <div class="osn-ticks osn-cols" anvil:dom-node="steps"></div>
+        <p class="small muted">Your ticks stay in this browser. On a shared computer, clear them. Adults in some countries can also ask Google to take their phone number and address out of its results: <a href="https://support.google.com/websearch/answer/12719076" target="_blank" rel="noopener">Results about you</a>.</p>
+        <anvil-component type="Button" name="clear_button" prop:text="Clear my ticks" prop:role='["btn", "btn-sm"]'></anvil-component>
+      </section>
+
+      <section class="osn-sec osn-narrow"><h2>Five quick questions</h2><anvil-component type="Osinty.Components.QuickQuiz" name="quiz"></anvil-component></section>
+    </div>
+  </anvil-block>
+</anvil-form>

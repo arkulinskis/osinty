@@ -1,0 +1,10 @@
+<fieldset class="osn-edit">
+  <legend anvil:dom-node="n"></legend>
+  <label class="ui-field"><span>Question with a short answer</span><anvil-component type="TextBox" name="text_box"></anvil-component></label>
+  <label class="ui-field"><span>Accepted answers, separated by commas. Only the server knows them.</span><anvil-component type="TextBox" name="accept_box"></anvil-component></label>
+  <div class="osn-two">
+    <label class="ui-field"><span>First hint, gentle</span><anvil-component type="TextBox" name="h1_box"></anvil-component></label>
+    <label class="ui-field"><span>Second hint, plain</span><anvil-component type="TextBox" name="h2_box"></anvil-component></label>
+  </div>
+  <anvil-component type="Button" name="remove_button" prop:text="Remove this question" prop:role='["btn", "btn-sm", "btn-ghost", "ic-trash"]'></anvil-component>
+</fieldset>

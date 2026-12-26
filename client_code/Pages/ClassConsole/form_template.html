@@ -1,0 +1,65 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <div class="ui-empty" anvil:name="missing"><i class="ic ic-users"></i><h2>That class doesn't exist, or isn't yours</h2><p><a href="#class">Back to your classes</a></p></div>
+
+      <div anvil:name="console_part">
+        <a class="small muted" href="#class"><i class="ic ic-back"></i> Your classes</a>
+        <div class="osn-console-top">
+          <div><h1 anvil:dom-node="name"></h1><p class="small muted" anvil:dom-node="updated" role="status"></p></div>
+          <div class="osn-code"><b anvil:dom-node="code"></b><span class="small" anvil:dom-node="code_note"></span>
+            <div class="ui-row">
+              <anvil-component type="Button" name="copy_button" prop:text="Copy the invitation link" prop:role='["btn", "btn-sm", "btn-primary", "ic-copy"]'></anvil-component>
+              <anvil-component type="Button" name="open_button" prop:text="Close joining" prop:role='["btn", "btn-sm"]'></anvil-component>
+              <anvil-component type="Button" name="code_button" prop:text="New code" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+            </div></div>
+        </div>
+        <p class="osn-notice" anvil:name="full_note"><i class="ic ic-info"></i><span>Your free class has its 5 students. <button type="button" class="osn-textlink" anvil:on-dom:click="self.licence_click">The instructor licence</button> opens it for 60. Students never pay.</span></p>
+        <section class="osn-assign">
+          <h2>Set work</h2>
+          <label class="ui-field osn-grow"><span>Case or story</span><anvil-component type="DropDown" name="case_box"></anvil-component></label>
+          <label class="ui-field"><span>Due (optional)</span><anvil-component type="DatePicker" name="due_box" prop:format="YYYY-MM-DD"></anvil-component></label>
+          <label class="ui-field osn-grow"><span>A note for the class (optional)</span><anvil-component type="TextBox" name="note_box"></anvil-component></label>
+          <anvil-component type="Button" name="assign_button" prop:text="Set it" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </section>
+        <div class="osn-scroll" anvil:dom-node="grid" tabindex="0" role="region" aria-label="Students and their work"></div>
+        <p class="osn-empty" anvil:name="empty"><span anvil:dom-node="empty_text"></span></p>
+        <div class="ui-row osn-foot">
+          <anvil-component type="Button" name="csv_button" prop:text="Download the marks (CSV)" prop:role='["btn", "btn-sm", "ic-download"]'></anvil-component>
+          <a class="ui-btn sm" href="#studio">Write your own case</a>
+          <anvil-component type="Button" name="delete_button" prop:text="Delete the class" prop:role='["btn", "btn-sm", "btn-ghost", "btn-danger"]'></anvil-component>
+        </div>
+      </div>
+
+      <div anvil:name="work_part">
+        <a class="small muted" href="#class" anvil:name="back_link"><i class="ic ic-back"></i> Back to the class</a>
+        <div class="osn-console-top"><div><h1 anvil:dom-node="w_title"></h1><p anvil:dom-node="w_state"></p></div></div>
+        <div class="osn-work">
+          <div>
+            <div anvil:name="case_part">
+              <div anvil:name="w_board"><anvil-component type="Osinty.Components.BoardStage" name="stage"></anvil-component>
+                <anvil-component type="RepeatingPanel" name="claims_panel" prop:item_template="Osinty.Items.ClaimLine" prop:role='["osn-claims"]'></anvil-component></div>
+              <p class="osn-empty" anvil:name="no_board">Nothing pinned to the board yet.</p>
+              <h2>The report</h2><div class="osn-read" anvil:dom-node="report"></div>
+            </div>
+            <h2>Decisions</h2><div class="osn-read" anvil:dom-node="decisions"></div>
+            <h2>The trail, step by step</h2><ol class="osn-trail" anvil:dom-node="trail"></ol>
+          </div>
+          <aside class="osn-marking nd-solid">
+            <h2>Mark the reasoning</h2>
+            <label class="ui-field"><span anvil:dom-node="c0"></span><anvil-component type="DropDown" name="m0"></anvil-component></label>
+            <label class="ui-field"><span anvil:dom-node="c1"></span><anvil-component type="DropDown" name="m1"></anvil-component></label>
+            <label class="ui-field"><span anvil:dom-node="c2"></span><anvil-component type="DropDown" name="m2"></anvil-component></label>
+            <label class="ui-field"><span anvil:dom-node="c3"></span><anvil-component type="DropDown" name="m3"></anvil-component></label>
+            <label class="ui-field"><span>Comment</span><anvil-component type="TextArea" name="comment_box" prop:height="110"></anvil-component></label>
+            <p class="small muted" role="status" anvil:dom-node="m_state"></p>
+            <div class="ui-row">
+              <anvil-component type="Button" name="release_button" prop:text="Save and show the student" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <anvil-component type="Button" name="draft_button" prop:text="Save for me" prop:role='["btn"]'></anvil-component>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

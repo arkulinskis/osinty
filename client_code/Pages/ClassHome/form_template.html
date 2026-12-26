@@ -1,0 +1,47 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <header class="osn-lead"><h1>Your class, one case, every step of the reasoning</h1>
+        <p>Set an investigation, watch how each student gets there, and mark the thinking: which evidence they trusted, where they stopped for the law, what they admitted they didn't know.</p></header>
+
+      <div anvil:name="guest_part">
+        <p class="osn-notice" anvil:name="guest_join"><i class="ic ic-users"></i><span>You have a class code. Make a free account first, then choose the name your class will see. No address or real name is shown to anybody.</span></p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="signup_button" prop:text="Make a free account" prop:role='["btn", "btn-primary"]'></anvil-component>
+          <anvil-component type="Button" name="signin_button" prop:text="Sign in" prop:role='["btn"]'></anvil-component>
+        </div>
+      </div>
+
+      <div anvil:name="member_part">
+        <div class="osn-two osn-doors">
+          <section>
+            <h2>I'm a student</h2>
+            <label class="ui-field"><span>Class code</span><anvil-component type="TextBox" name="code_box" prop:role='["osn-code-box"]'></anvil-component></label>
+            <label class="ui-field"><span>The name your class will see. A first name or a nickname is enough.</span><anvil-component type="TextBox" name="name_box"></anvil-component></label>
+            <anvil-component type="Button" name="join_button" prop:text="Join the class" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </section>
+          <section>
+            <h2>I teach</h2>
+            <label class="ui-field"><span>Name of the class</span><anvil-component type="TextBox" name="class_box" prop:placeholder="Journalism 101, spring"></anvil-component></label>
+            <anvil-component type="Button" name="create_button" prop:text="Make the class" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <p class="small muted" anvil:name="price_line">One class with up to 5 students is free. Bigger and more classes, and setting your own cases: <button type="button" class="osn-textlink" anvil:on-dom:click="self.price_click">instructor licence, one payment</button>. Students never pay.</p>
+            <div anvil:name="teach_list"><anvil-component type="RepeatingPanel" name="teach_panel" prop:item_template="Osinty.Items.ClassTeaching" prop:role='["nd-rows"]'></anvil-component></div>
+            <p><a href="#studio">Write a case for your class <i class="ic ic-arrow"></i></a></p>
+          </section>
+        </div>
+        <anvil-component type="RepeatingPanel" name="attend_panel" prop:item_template="Osinty.Items.ClassAttending"></anvil-component>
+      </div>
+
+      <section class="osn-facts">
+        <h2>What a class can see</h2>
+        <ul>
+          <li><b>Your instructor</b> sees the name you chose and what you do on work set for the class: searches, decisions, evidence, answers and report.</li>
+          <li><b>Not</b> your email address, your own cases, your casebook or your XP.</li>
+          <li><b>Other students</b> see nothing of you. Nothing is public.</li>
+          <li><b>Leaving the class</b> deletes your name and your work there. So does the instructor deleting the class.</li>
+        </ul>
+        <p class="small muted">Instructors: if your students are minors, check your school's rules first. In Québec, a parent's consent is needed for a child under 14 (<a href="https://www.cai.gouv.qc.ca/protection-renseignements-personnels/information-entreprises-privees/collecte-renseignements-personnels_entreprises" target="_blank" rel="noopener">Commission d'accès à l'information</a>).</p>
+      </section>
+    </div>
+  </anvil-block>
+</anvil-form>

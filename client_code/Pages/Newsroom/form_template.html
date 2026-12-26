@@ -1,0 +1,37 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <div anvil:name="list_part">
+        <header class="osn-lead"><h1>Twenty minutes to air</h1>
+          <p>A claim is racing round town and your bulletin is close. Choose which checks are worth the time, say only what you can stand up, then publish, correct or hold.</p></header>
+        <div class="nd-rows" anvil:dom-node="claims"></div>
+        <p class="small muted">Invented towns, people and posts, made for media schools and newsrooms. Teachers can set these stories in <a href="#class">a class</a>. The lesson behind them is <a href="#academy/m9l1">Verification in the Academy</a>.</p>
+      </div>
+      <div class="ui-empty" anvil:name="missing"><i class="ic ic-folder"></i><h2>That story doesn't exist</h2><p><a href="#newsroom">Back to the newsroom</a></p></div>
+      <div anvil:name="play_part">
+        <a class="small muted" href="#newsroom"><i class="ic ic-back"></i> Newsroom</a>
+        <h1 class="osn-story-t" anvil:dom-node="title"></h1>
+        <p class="osn-notice" anvil:name="task_note"><i class="ic ic-info"></i><span>Class work: your instructor sees your checks and what you file. You can file once.</span></p>
+        <blockquote class="osn-post"><p anvil:dom-node="claim"></p><footer anvil:dom-node="place"></footer></blockquote>
+        <div anvil:name="work_part">
+          <div class="osn-clock" anvil:dom-node="clock_box"><b role="status" anvil:dom-node="clock"></b><div class="osn-bar"><i anvil:dom-node="clock_bar"></i></div><div class="osn-pressure" aria-live="polite" anvil:dom-node="pressure"></div></div>
+          <div class="osn-desk">
+            <section><h2>Checks you can make</h2><ul class="osn-checks" anvil:dom-node="checks"></ul></section>
+            <section><h2>What can you stand up?</h2><p class="small muted">Tick only what your own checks confirm.</p><div class="osn-ticks" anvil:dom-node="statements"></div>
+              <h2>Your decision</h2><div class="osn-options" anvil:dom-node="decisions"></div></section>
+          </div>
+        </div>
+        <section class="osn-filed" anvil:name="result_part">
+          <h2>What happened next</h2>
+          <p class="osn-after" anvil:dom-node="r_after"></p>
+          <p><b anvil:dom-node="r_score"></b>. <span anvil:dom-node="r_verdict"></span> <span anvil:dom-node="r_late"></span></p>
+          <ul class="osn-lines-read" anvil:dom-node="r_lines"></ul>
+          <p class="osn-warn" anvil:dom-node="r_unfair"></p>
+          <p class="osn-quote" anvil:dom-node="r_lesson"></p>
+          <div class="ui-row"><anvil-component type="Button" name="list_button" prop:text="Another story" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <anvil-component type="Button" name="again_button" prop:text="Play it again" prop:role='["btn"]'></anvil-component><a class="ui-btn" href="#class" anvil:name="back_link">Back to the class</a></div>
+        </section>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

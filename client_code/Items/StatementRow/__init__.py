@@ -1,9 +1,8 @@
 from anvil import *
 import anvil.js
-from anvil.js import window
 
 from ._anvil_designer import StatementRowTemplate
-from ... import evidence, french, state
+from ... import evidence, french, os_kit, state
 
 
 class StatementRow(StatementRowTemplate):
@@ -26,7 +25,7 @@ class StatementRow(StatementRowTemplate):
                          (self.conf, "Certitude" if fr else "Confidence"), (self.remove_button, "Retirer la ligne" if fr else "Remove this line")):
             state.set_control_attr(c, "aria-label", label)
         for d in i["sources"]:
-            b = window.document.createElement("button")
+            b = os_kit.make("button")
             b.type, b.textContent, b.title = "button", "[%d]" % d["n"], d["label"]
             b.className = "osn-chip" + (" on" if d["id"] in self.docs else "")
             b.setAttribute("aria-pressed", "true" if d["id"] in self.docs else "false")

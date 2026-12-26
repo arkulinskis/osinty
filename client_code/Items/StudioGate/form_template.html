@@ -1,0 +1,34 @@
+<fieldset class="osn-edit">
+  <legend anvil:dom-node="n"></legend>
+  <div class="osn-edit-grid">
+    <label class="ui-field osn-grow"><span>Title</span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>Where it stands</span><anvil-component type="DropDown" name="src_box"></anvil-component></label>
+  </div>
+  <label class="ui-field"><span>The question</span><anvil-component type="TextBox" name="ask_box"></anvil-component></label>
+  <div class="osn-edit-grid">
+    <label class="ui-field osn-grow"><span>Is it allowed here?</span><anvil-component type="TextBox" name="f0"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>Is it fair to this person?</span><anvil-component type="TextBox" name="f1"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>Is it proportionate?</span><anvil-component type="TextBox" name="f2"></anvil-component></label>
+  </div>
+  <div class="osn-edit-grid">
+    <label class="ui-field osn-grow"><span>Option 1</span><anvil-component type="TextBox" name="t0"></anvil-component></label>
+    <label class="ui-field"><span>What it is</span><anvil-component type="DropDown" name="e0"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>What happens then</span><anvil-component type="TextBox" name="r0"></anvil-component></label>
+  </div>
+  <div class="osn-edit-grid">
+    <label class="ui-field osn-grow"><span>Option 2</span><anvil-component type="TextBox" name="t1"></anvil-component></label>
+    <label class="ui-field"><span>What it is</span><anvil-component type="DropDown" name="e1"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>What happens then</span><anvil-component type="TextBox" name="r1"></anvil-component></label>
+  </div>
+  <div class="osn-edit-grid">
+    <label class="ui-field osn-grow"><span>Option 3</span><anvil-component type="TextBox" name="t2"></anvil-component></label>
+    <label class="ui-field"><span>What it is</span><anvil-component type="DropDown" name="e2"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>What happens then</span><anvil-component type="TextBox" name="r2"></anvil-component></label>
+  </div>
+  <label class="ui-field"><span>What they should remember</span><anvil-component type="TextBox" name="why_box"></anvil-component></label>
+  <div class="osn-edit-grid">
+    <label class="ui-field"><span>Documents that "too wide" spoils (numbers)</span><anvil-component type="TextBox" name="taint_box" prop:placeholder="3, 5"></anvil-component></label>
+    <label class="ui-field osn-grow"><span>Legal note to show</span><anvil-component type="DropDown" name="law_box"></anvil-component></label>
+  </div>
+  <anvil-component type="Button" name="remove_button" prop:text="Remove this decision" prop:role='["btn", "btn-sm", "btn-ghost", "ic-trash"]'></anvil-component>
+</fieldset>

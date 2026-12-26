@@ -28,4 +28,4 @@ class QuizQuestion(QuizQuestionTemplate):
                                wrong=getattr(c, "item")["i"] == chosen and not res["correct"])
         self.why.visible = True
         self.why.classes["no"] = not res["correct"]
-        self.dom_nodes["why_text"].textContent = ("Correct. " if res["correct"] else "Not quite. ") + res["why"]
+        self.dom_nodes["why_text"].textContent = (("Exact. " if res["correct"] else "Pas tout à fait. ") if self.item.get("lang") == "fr" else "Correct. " if res["correct"] else "Not quite. ") + res["why"]

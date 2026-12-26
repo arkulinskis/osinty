@@ -29,40 +29,42 @@
         </section>
       </div>
 
-      <div class="of-row">
-        <article class="ui-card of-card">
-          <div class="os-label"><i class="ic ic-book"></i>Continue training</div>
-          <h3 anvil:dom-node="nl_title"></h3>
-          <p anvil:dom-node="nl_text"></p>
-          <div class="foot">
-            <a class="ui-btn primary sm" href="#academy" anvil:name="nl_link"><i class="ic ic-play"></i><span anvil:dom-node="nl_go"></span></a>
-            <a class="ui-btn sm" href="#academy" anvil:name="nl_all">Open the Academy</a>
-            <span class="small muted" anvil:dom-node="nl_mod"></span>
-          </div>
+      <section class="osn-today">
+        <h2>On your desk</h2>
+        <article class="osn-job">
+          <i class="ic ic-folder"></i>
+          <div><h3 anvil:dom-node="nc_title"></h3><p class="muted" anvil:dom-node="nc_text"></p><span class="small muted" anvil:name="nc_badge"><span anvil:dom-node="nc_badge_text"></span></span></div>
+          <div class="ui-row"><a class="ui-btn primary" href="#cases" anvil:name="nc_link"><span anvil:dom-node="nc_go"></span></a>
+            <a class="ui-btn" href="#cases" anvil:name="nc_all">All case files</a></div>
         </article>
-        <article class="ui-card of-card">
-          <div class="os-label"><i class="ic ic-folder"></i>Case files</div>
-          <h3 anvil:dom-node="nc_title"></h3>
-          <p anvil:dom-node="nc_text"></p>
-          <div class="foot">
-            <a class="ui-btn primary sm" href="#cases" anvil:name="nc_link"><i class="ic ic-terminal"></i><span anvil:dom-node="nc_go"></span></a>
-            <a class="ui-btn sm" href="#cases" anvil:name="nc_all">All case files</a>
-            <span class="ui-badge" anvil:name="nc_badge"><span anvil:dom-node="nc_badge_text"></span></span>
-          </div>
+        <article class="osn-job">
+          <i class="ic ic-book"></i>
+          <div><h3 anvil:dom-node="nl_title"></h3><p class="muted" anvil:dom-node="nl_text"></p><span class="small muted" anvil:dom-node="nl_mod"></span></div>
+          <div class="ui-row"><a class="ui-btn" href="#academy" anvil:name="nl_link"><span anvil:dom-node="nl_go"></span></a>
+            <a class="ui-btn" href="#academy" anvil:name="nl_all">Open the Academy</a></div>
         </article>
-        <article class="ui-card of-card">
-          <div class="os-label"><i class="ic ic-board"></i>Your casebook</div>
-          <div class="of-big" anvil:dom-node="inv_open"></div>
-          <p anvil:dom-node="inv_text"></p>
-          <div class="foot"><a class="ui-btn sm" href="#casebook"><i class="ic ic-board"></i>Open the casebook</a></div>
+        <article class="osn-job" anvil:name="season_row">
+          <i class="ic ic-calendar"></i>
+          <div><h3>Case of the month: <span anvil:dom-node="s_title"></span></h3><p class="muted" anvil:dom-node="s_text"></p></div>
+          <a class="ui-btn" href="#cases" anvil:name="s_link">Open the file</a>
         </article>
-      </div>
-
-      <a class="ui-card of-chair" href="#chair">
-        <span class="os-stamp" anvil:dom-node="chair_stamp">Today</span>
-        <span class="of-chair-text"><b>The client chair</b><span anvil:dom-node="chair_text">Three fictional clients are waiting. Take the job, add conditions, or show them the door. +10 XP.</span></span>
-        <i class="ic ic-arrow"></i>
-      </a>
+        <article class="osn-job">
+          <i class="ic ic-users"></i>
+          <div><h3>The client chair <span class="os-stamp" anvil:dom-node="chair_stamp">Today</span></h3><p class="muted" anvil:dom-node="chair_text">Three fictional clients are waiting. Take the job, add conditions, or show them the door. +10 XP.</p></div>
+          <a class="ui-btn" href="#chair">Sit down</a>
+        </article>
+        <article class="osn-job">
+          <i class="ic ic-camera"></i>
+          <div><h3>Three pictures, three false captions</h3><p class="muted">Shadow, signs, weather. A new set every day, +10 XP.</p></div>
+          <a class="ui-btn" href="#pictures">Look</a>
+        </article>
+        <article class="osn-job">
+          <i class="ic ic-board"></i>
+          <div><h3>Your casebook: <span anvil:dom-node="inv_open"></span> open</h3><p class="muted" anvil:dom-node="inv_text"></p></div>
+          <a class="ui-btn" href="#casebook">Open the casebook</a>
+        </article>
+        <p class="osn-more"><a href="#newsroom">Newsroom</a> <a href="#class">Your classes</a> <a href="#studio">Build a case</a> <a href="#protect">Protect yourself</a> <a href="#fr" lang="fr">En français</a></p>
+      </section>
 
       <div class="of-sec"><h2>Commendations</h2><span class="small muted" anvil:dom-node="badges_count"></span></div>
       <anvil-component type="RepeatingPanel" name="badges_panel" prop:item_template="Osinty.Items.BadgeTile" prop:role='["of-badges"]'></anvil-component>

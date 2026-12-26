@@ -109,7 +109,7 @@ FR_CASES: list = [
     },
 ]
 
-DROIT = {
+DROIT: dict = {
     "id": "droit", "title": "Le droit et la recherche en sources ouvertes au Québec",
     "intro": "Trois courtes leçons, puis six questions. C'est de l'information générale, pas un avis juridique. Le droit change d'une province et d'un pays à l'autre : pour une situation réelle, consultez une avocate, un avocat ou un notaire.",
     "lessons": [

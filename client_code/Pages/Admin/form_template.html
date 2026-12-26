@@ -7,6 +7,7 @@
         <a href="#admin/feedback" anvil:name="tab_feedback"><i class="ic ic-inbox"></i>Feedback</a>
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
         <a href="#admin/training" anvil:name="tab_training"><i class="ic ic-book"></i>Training</a>
+        <a href="#admin/cases" anvil:name="tab_cases"><i class="ic ic-folder"></i>Class cases</a>
         <a href="#admin/bulletins" anvil:name="tab_bulletins"><i class="ic ic-bell"></i>Bulletins</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
@@ -21,6 +22,7 @@
           <a class="ui-card ui-stat ad-stat" href="#admin/overview"><b anvil:dom-node="s_invs"></b><span>investigations</span></a>
         </div>
         <p class="muted small ad-demo-line" anvil:dom-node="demo_line"></p>
+        <anvil-component type="Button" name="sales_button" prop:text="Instructor licence sales" prop:role='["btn", "btn-sm", "ic-award"]'></anvil-component>
       </div>
 
       <div anvil:name="feedback_part">
@@ -63,6 +65,12 @@
         <p class="muted small">Passes per lesson. A sharp drop shows where agents stop.</p>
         <div class="ad-table ad-tr-head ad-tr-lessons"><b>#</b><b>Lesson</b><b>Passes</b></div>
         <anvil-component type="RepeatingPanel" name="tr_lessons_panel" prop:item_template="Osinty.Items.TrainingLessonRow"></anvil-component>
+      </div>
+
+      <div anvil:name="cases_part">
+        <p class="muted">Cases instructors wrote for their own classes, reported ones first. They are private: open one only to check a report.</p>
+        <anvil-component type="RepeatingPanel" name="cc_panel" prop:item_template="Osinty.Items.ReportedCase"></anvil-component>
+        <p class="osn-empty" anvil:name="no_cc">No instructor has written a case yet.</p>
       </div>
 
       <div anvil:name="bulletins_part">

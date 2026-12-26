@@ -199,14 +199,30 @@ class Investigation(InvestigationTemplate):
     # ------------------------------------------------------------------ report
     def _draw_report(self):
         D, n = self.D, self.dom_nodes
+        got = state.call("get_report", self.inv_id)
+        report = (got or {}).get("report") or {}
+        self.writer.set(report, [{"id": l["id"], "label": l["value"], "src": l["source"] or l["kind"], "grade": l["grade"], "url": ""} for l in D["leads"]],
+                        self._save_report, D["investigation"]["title"])
+        self._sheet(report)
+
+    def _save_report(self, data):
+        r = state.call("save_report", self.inv_id, data)
+        if r:
+            self._sheet(r["report"])
+        return r and r["report"]
+
+    def _sheet(self, report):
+        """The full file for printing: your answer on top (from the writer), then everything on the board."""
+        D, n = self.D, self.dom_nodes
         I, leads, links = D["investigation"], D["leads"], D["links"]
         names = {l["id"]: l["value"] for l in leads}
         n["r_date"].textContent = os_kit.long_date(str(window.Date().toISOString()))
         n["r_title"].textContent = I["title"]
         label, cls = [(s[1], s[2]) for s in os_kit.STATUS if s[0] == I["status"]][0] if I["status"] in ("open", "cold", "closed") else ("Open", "")
         n["r_stamp"].className, n["r_stamp"].textContent = ("os-stamp " + cls).strip(), label
-        n["r_bluf"].textContent = I["objective"] or "Write the question in this file, then your answer here before sending."
-        n["r_subject"].textContent = I["subject"] or "—"
+        n["r_bluf"].textContent = report.get("answer") or "Write your answer in the report above. It goes here."
+        n["r_question"].textContent = I["objective"] or "No question written yet."
+        n["r_subject"].textContent = I["subject"] or "Not written yet"
         n["r_opened"].textContent = os_kit.long_date(I["created"])
         n["r_leads"].textContent = "%d (%d graded)" % (len(leads), len([l for l in leads if l["grade"]]))
         n["r_links"].textContent = str(len(links))

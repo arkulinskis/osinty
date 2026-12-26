@@ -1,0 +1,34 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <header class="osn-lead"><h1>The caption lies. The picture doesn't.</h1>
+        <p>Three pictures a day with a false caption. Read the shadow, the signs or the weather, and prove when or where each one was made.</p></header>
+      <div anvil:name="sheet">
+        <div class="osn-chips osn-tabs" role="group" aria-label="Today's pictures" anvil:dom-node="tabs"></div>
+        <div class="osn-picture">
+          <figure><div class="osn-print" anvil:dom-node="picture"></div><figcaption anvil:dom-node="claim"></figcaption></figure>
+          <div>
+            <h2 anvil:dom-node="title"></h2>
+            <p anvil:dom-node="ask"></p>
+            <div class="osn-options osn-inline" role="group" aria-label="Your answer" anvil:dom-node="options"></div>
+            <div class="osn-result" role="status" anvil:name="verdict"><b anvil:dom-node="head"></b><p anvil:dom-node="why"></p>
+              <anvil-component type="Button" name="next_button" prop:text="Next picture" prop:role='["btn", "btn-primary"]'></anvil-component></div>
+            <p class="small muted" anvil:dom-node="clue"></p>
+          </div>
+        </div>
+        <div class="osn-ref">
+          <div class="osn-scroll" tabindex="0" role="region" aria-label="Reference" anvil:dom-node="table"></div>
+          <div class="osn-sun" anvil:name="sun_part"><h3>The shadow from above</h3><div anvil:dom-node="dial"></div>
+            <label><span anvil:dom-node="hour_text"></span><input type="range" step="1" aria-label="Hour" anvil:dom-node="hour"></label></div>
+        </div>
+      </div>
+      <div class="ui-row osn-foot"><b>Practise one kind</b>
+        <anvil-component type="Button" name="p_shadow" prop:text="Shadows" prop:role='["btn", "btn-sm"]'></anvil-component>
+        <anvil-component type="Button" name="p_signs" prop:text="Signs" prop:role='["btn", "btn-sm"]'></anvil-component>
+        <anvil-component type="Button" name="p_weather" prop:text="Weather" prop:role='["btn", "btn-sm"]'></anvil-component></div>
+      <p class="small muted" anvil:name="member_note">Your first answer to each of today's three counts. All three done: +10 XP. New pictures at midnight UTC.</p>
+      <p class="small muted" anvil:name="guest_note">No account needed. <a href="#auth/signup">With one</a>, your three answers a day are kept and earn XP.</p>
+      <p class="small muted">Every picture is drawn by Osinty for this drill: no photos of real people, homes or places. The shadows follow the sun's real path for the date and latitude, in solar time.</p>
+    </div>
+  </anvil-block>
+</anvil-form>

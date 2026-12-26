@@ -14,6 +14,7 @@ from . import common as C
 from . import DemoData
 from . import cases_content as CC
 from . import lessons_content as LC
+from .cases_season import SEASON_CASES
 
 RANKS = [(0, "Rookie"), (120, "Gumshoe"), (320, "Operative"), (600, "Field Agent"), (950, "Detective"),
          (1400, "Senior Investigator"), (1850, "Master Sleuth")]
@@ -202,10 +203,20 @@ def get_office():
         "active_cases": active, "next_case": next_case, "cases_solved": solved, "cases_total": len(CC.CASES),
         "investigations": {"open": len([i for i in invs if i["status"] == "open"]), "total": len(invs)},
         "badges": badge_list(got), "board": leaderboard(me),
-        "chair": _chair_card(me),
+        "chair": _chair_card(me), "season": _season_card(runs),
         "bulletins": [{"id": b.get_id(), "title": b["title"], "body": b["body"], "kind": b["kind"] or "note", "created": C.iso(b["created"])}
                       for b in bulletins],
     }
+
+
+def _season_card(runs):
+    """This month's season case, until it is solved."""
+    month = today().isoformat()[:7]
+    c = next((c for c in SEASON_CASES if c["month"] == month), None)
+    r = runs.get(c["id"]) if c else None
+    if c is None or (r is not None and r["xp"]):
+        return None
+    return {"id": c["id"], "title": c["title"], "teaser": c["teaser"], "month": c["month"]}
 
 
 @anvil.server.callable(require_user=True)

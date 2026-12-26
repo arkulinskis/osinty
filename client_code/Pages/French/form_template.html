@@ -1,0 +1,15 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page" lang="fr">
+      <header class="osn-lead"><h1>Enquêter en sources ouvertes, en français</h1>
+        <p>Trois dossiers à résoudre et les règles à connaître au Québec avant de chercher quoi que ce soit sur quelqu'un.</p></header>
+      <p class="osn-rule"><b>Ce qui est en français :</b> ces trois dossiers, leur bureau d'enquête, le module de droit et son questionnaire. L'Académie, les autres dossiers et le reste du site sont en anglais.</p>
+      <section class="osn-sec"><h2>Les dossiers</h2><div class="nd-rows" anvil:dom-node="cases"></div>
+        <p class="small muted">Personnes, villes et entreprises sont inventées.</p></section>
+      <section class="osn-sec"><h2 anvil:dom-node="law_title"></h2><p class="muted" anvil:dom-node="law_intro"></p>
+        <div anvil:dom-node="lessons"></div>
+        <h3>Pour vérifier vous-même</h3><ul anvil:dom-node="links"></ul><p class="small muted" anvil:dom-node="checked"></p></section>
+      <section class="osn-sec osn-narrow"><h2>Six questions</h2><anvil-component type="Osinty.Components.QuickQuiz" name="quiz"></anvil-component></section>
+    </div>
+  </anvil-block>
+</anvil-form>

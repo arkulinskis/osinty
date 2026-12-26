@@ -1,14 +1,32 @@
 <anvil-form layout="Osinty.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="ui-wrap">
+    <div class="ui-wrap osn-page">
       <div class="cs-intro">
         <div>
-          <h1>The filing cabinet</h1>
-          <p class="muted cs-lead">Six fictional investigations. Search the web, social networks, records, WHOIS, archives and the image lab; pivot from one clue to the next; crack the questions. Hints and wrong guesses cost points.</p>
+          <h1>Case files</h1>
+          <p class="muted cs-lead">Fictional investigations. Search the web, social networks, records, WHOIS, archives and the image lab; follow one clue to the next; decide what is fair; answer the questions.</p>
         </div>
-        <span class="ui-badge good"><i class="ic ic-folder"></i><span anvil:dom-node="closed"></span></span>
       </div>
-      <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Osinty.Items.CaseCard" prop:role='["cs-grid"]'></anvil-component>
+      <div class="osn-two osn-shelves">
+        <section class="osn-sec"><h2>Case of the month</h2><p class="muted">A new case on the first of the month, the way through a month later. The season runs to March 2027.</p>
+          <anvil-component type="RepeatingPanel" name="season_panel" prop:item_template="Osinty.Items.ShelfCase" prop:role='["nd-rows"]'></anvil-component></section>
+        <section class="osn-sec"><h2>Thinking traps</h2><p class="muted">Three cases where the obvious answer is wrong. You write down your first idea, then see what the evidence does to it.</p>
+          <anvil-component type="RepeatingPanel" name="bias_panel" prop:item_template="Osinty.Items.ShelfCase" prop:role='["nd-rows"]'></anvil-component></section>
+      </div>
+      <section class="osn-sec">
+        <div class="ui-row between"><h2>The filing cabinet</h2><span class="ui-badge good"><i class="ic ic-folder"></i><span anvil:dom-node="closed"></span></span></div>
+        <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Osinty.Items.CaseCard" prop:role='["cs-grid"]'></anvil-component>
+      </section>
+      <div class="osn-two osn-shelves">
+        <section class="osn-sec"><h2>Short practice</h2>
+          <div class="nd-rows">
+            <a class="osn-row-link" href="#newsroom"><span><b>Twenty minutes to air</b><span class="muted">Three viral claims against a deadline. Publish, correct or hold.</span></span><i class="ic ic-arrow"></i></a>
+            <a class="osn-row-link" href="#pictures"><span><b>The caption lies</b><span class="muted">Three pictures a day: shadow, signs, weather. Prove when and where.</span></span><i class="ic ic-arrow"></i></a>
+            <a class="osn-row-link" href="#chair"><span><b>The client chair</b><span class="muted">Three clients a day. Take the job, or show them the door.</span></span><i class="ic ic-arrow"></i></a>
+          </div></section>
+        <section class="osn-sec" lang="fr"><h2>En français</h2><p class="muted">Trois dossiers et <a href="#fr">un module de droit québécois</a>.</p>
+          <anvil-component type="RepeatingPanel" name="french_panel" prop:item_template="Osinty.Items.ShelfCase" prop:role='["nd-rows"]'></anvil-component></section>
+      </div>
       <p class="small muted cs-foot">All people, companies, websites and records in the case files are invented. Domains end in <code>.example</code>, a name reserved for examples, so nothing here points at a real site.</p>
     </div>
   </anvil-block>

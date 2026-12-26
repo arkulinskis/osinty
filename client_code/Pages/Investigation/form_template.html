@@ -62,6 +62,9 @@
         </div>
 
         <div anvil:name="report_part">
+          <section class="iv-noprint osn-sec"><h2>Write the report</h2><p class="muted">Your leads are the numbered sources. A source that repeats another source counts once.</p>
+            <anvil-component type="Osinty.Components.ReportWriter" name="writer"></anvil-component></section>
+          <h2 class="iv-noprint">The whole file on paper</h2>
           <div class="ui-row end iv-noprint iv-print-row">
             <anvil-component type="Button" name="print_button" prop:text="Print or save as PDF" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
           </div>
@@ -74,6 +77,7 @@
             <h3>2. Scope</h3>
             <div class="iv-r-table" role="table" aria-label="Scope">
               <div class="iv-r-tr" role="row"><span role="rowheader">Subject</span><span role="cell" anvil:dom-node="r_subject"></span></div>
+              <div class="iv-r-tr" role="row"><span role="rowheader">Question</span><span role="cell" anvil:dom-node="r_question"></span></div>
               <div class="iv-r-tr" role="row"><span role="rowheader">Opened</span><span role="cell" anvil:dom-node="r_opened"></span></div>
               <div class="iv-r-tr" role="row"><span role="rowheader">Leads</span><span role="cell" anvil:dom-node="r_leads"></span></div>
               <div class="iv-r-tr" role="row"><span role="rowheader">Connections</span><span role="cell" anvil:dom-node="r_links"></span></div>

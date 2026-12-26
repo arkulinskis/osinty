@@ -6,7 +6,8 @@ Links in templates are plain <a href="#home">; code calls router.go("cases", cas
     PAGES[name] = (who may open it, browser-tab title)   who: None = anyone, "guest" = signed out only, "user", "admin"
     NAV = the main menu (header; the phone tab bar shows the first four + Dossier): (page, label, icon).
 New page: add it to PAGES, to _form() and (if it belongs in the menu) to NAV.
-OPEN_ARGS: member pages that open for anyone at one address (case file #1 = the guest training run).
+OPEN_ARGS: member pages that open for anyone at one address (case file #1 and the first French case: guest training runs).
+GUEST_NAV = the menu for visitors: what is open without an account.
 """
 import anvil
 import anvil.js
@@ -23,13 +24,20 @@ PAGES = {
     "casebook": ("user", "Casebook"),
     "kit": ("user", "Field Kit"),
     "chair": (None, "The client chair"),
+    "class": (None, "Classroom"),
+    "studio": ("user", "Build a case"),
+    "newsroom": (None, "Newsroom: verify a viral claim"),
+    "pictures": (None, "Verify the picture"),
+    "protect": (None, "Protect yourself"),
+    "fr": (None, "Enquêter en français"),
     "profile": ("user", "Your dossier"),
     "admin": ("admin", "Admin"),
 }
 NAV = [("home", "Office", "hat"), ("academy", "Academy", "book"), ("cases", "Cases", "folder"),
-       ("casebook", "Casebook", "board"), ("kit", "Kit", "tool")]
+       ("casebook", "Casebook", "board"), ("class", "Class", "users"), ("kit", "Kit", "tool")]
+GUEST_NAV = [("newsroom", "Newsroom", "chat"), ("pictures", "Pictures", "camera"), ("class", "Class", "users"), ("protect", "Protect yourself", "shield"), ("fr", "Français", "globe")]
 APP_NAME = "Osinty"
-OPEN_ARGS = {("cases", "c1")}
+OPEN_ARGS = {("cases", "c1"), ("cases", "f1")}
 _r: dict = {"after": "", "listening": False, "page": None, "form": None}
 
 
@@ -69,6 +77,27 @@ def _form(name, args):
     if name == "profile":
         from .Pages.Profile import Profile
         return Profile
+    if name == "class":
+        if args and args[0] != "join":
+            from .Pages.ClassConsole import ClassConsole
+            return ClassConsole
+        from .Pages.ClassHome import ClassHome
+        return ClassHome
+    if name == "studio":
+        from .Pages.Studio import Studio
+        return Studio
+    if name == "newsroom":
+        from .Pages.Newsroom import Newsroom
+        return Newsroom
+    if name == "pictures":
+        from .Pages.Pictures import Pictures
+        return Pictures
+    if name == "protect":
+        from .Pages.Protect import Protect
+        return Protect
+    if name == "fr":
+        from .Pages.French import French
+        return French
     if name == "chair":
         from .Pages.Chair import Chair
         return Chair
@@ -111,6 +140,8 @@ def show():
     who = PAGES[name][0]
     if tuple([name] + list(args)) in OPEN_ARGS:
         who = None
+    if name == "class" and args and args[0] != "join":
+        who = "user"  # a console or a student's work; the front door and the invitation are open
     if who == "guest" and state.me():
         name, args = "home", []
         replace(name)
@@ -177,9 +208,9 @@ def _claim_trial():
         from . import os_kit
         if r.get("xp_gained"):
             os_kit.celebrate(r)
-            state.toast("Training run banked: case file #1 closed, +%s XP." % r["xp_gained"], "ok")
+            state.toast("Training run banked: %s, +%s XP." % (r["title"], r["xp_gained"]), "ok")
         else:
-            state.toast("Training run saved to case file #1.", "ok")
+            state.toast("Training run saved to %s." % r["title"], "ok")
 
 
 def remember_after(target):

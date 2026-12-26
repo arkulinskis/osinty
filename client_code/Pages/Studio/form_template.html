@@ -1,0 +1,72 @@
+<anvil-form layout="Osinty.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap osn-page">
+      <div anvil:name="list_part">
+        <header class="osn-lead"><h1>Build a case</h1>
+          <p>Write a small investigation for your own class: a briefing, documents to find, questions, a decision about law and fairness. A map shows whether students can get to every clue.</p></header>
+        <p class="osn-rule"><b>Every case is fiction.</b> Invented people, companies and places only, addresses that end in .example, phone numbers from 555-0100 to 555-0199. A case stays between you and the classes you set it for. Students can report a case, and an admin can read a reported case and take it down.</p>
+        <div class="ui-row">
+          <anvil-component type="Button" name="sample_button" prop:text="Start from the bakery example" prop:role='["btn", "btn-primary"]'></anvil-component>
+          <anvil-component type="Button" name="blank_button" prop:text="Start empty" prop:role='["btn"]'></anvil-component>
+          <a class="ui-btn ghost" href="#class">Your classes</a>
+        </div>
+        <anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Osinty.Items.StudioLine" prop:role='["nd-rows"]'></anvil-component>
+        <p class="osn-empty" anvil:name="no_cases">You haven't written a case yet. The bakery example has everything in it: change the names and it's yours.</p>
+      </div>
+
+      <div class="ui-empty" anvil:name="missing"><i class="ic ic-folder"></i><h2>That case doesn't exist, or isn't yours</h2><p><a href="#studio">Back to your cases</a></p></div>
+
+      <div anvil:name="edit_part">
+        <a class="small muted" href="#studio"><i class="ic ic-back"></i> Your cases</a>
+        <div class="osn-console-top"><h1>Build a case</h1><span class="os-stamp" anvil:dom-node="status"></span></div>
+        <p class="osn-rule"><b>Every case is fiction.</b> No real person, company, school or address, not even as a joke. Only you and the classes you set it for can open it.</p>
+        <div class="osn-studio">
+          <div class="osn-form">
+            <h2>The job</h2>
+            <label class="ui-field"><span>Title</span><anvil-component type="TextBox" name="title_box"></anvil-component></label>
+            <div class="osn-edit-grid">
+              <label class="ui-field osn-grow"><span>Client</span><anvil-component type="TextBox" name="client_box"></anvil-component></label>
+              <label class="ui-field"><span>Level</span><anvil-component type="DropDown" name="level_box"></anvil-component></label>
+              <label class="ui-field"><span>Minutes</span><anvil-component type="TextBox" name="minutes_box" prop:type="number"></anvil-component></label>
+            </div>
+            <label class="ui-field"><span>One line that makes them want to open it</span><anvil-component type="TextBox" name="teaser_box"></anvil-component></label>
+            <label class="ui-field"><span>Briefing. An empty line starts a new paragraph.</span><anvil-component type="TextArea" name="brief_box" prop:height="140"></anvil-component></label>
+            <label class="ui-field"><span>Exhibits, one per line, like "Review: ten people ill"</span><anvil-component type="TextArea" name="exhibits_box" prop:height="72"></anvil-component></label>
+            <h2>Documents to find</h2>
+            <anvil-component type="RepeatingPanel" name="docs_panel" prop:item_template="Osinty.Items.StudioDoc"></anvil-component>
+            <anvil-component type="Button" name="add_doc_button" prop:text="Add a document" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+            <h2>Questions</h2>
+            <anvil-component type="RepeatingPanel" name="questions_panel" prop:item_template="Osinty.Items.StudioQuestion"></anvil-component>
+            <anvil-component type="Button" name="add_question_button" prop:text="Add a question" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+            <h2>Law and ethics decisions</h2>
+            <anvil-component type="RepeatingPanel" name="gates_panel" prop:item_template="Osinty.Items.StudioGate"></anvil-component>
+            <anvil-component type="Button" name="add_gate_button" prop:text="Add a decision" prop:role='["btn", "btn-sm", "ic-plus"]'></anvil-component>
+            <h2>Debrief</h2>
+            <label class="ui-field"><span>What happened, and what to remember. Shown once the case is closed.</span><anvil-component type="TextArea" name="debrief_box" prop:height="110"></anvil-component></label>
+          </div>
+          <aside class="osn-check" anvil:name="check_part">
+            <div class="ui-row">
+              <anvil-component type="Button" name="save_button" prop:text="Save and check" prop:role='["btn", "btn-primary"]'></anvil-component>
+              <a class="ui-btn" href="#cases" anvil:name="try_link">Try it</a>
+              <anvil-component type="Button" name="delete_button" prop:text="Delete" prop:role='["btn", "btn-ghost", "btn-danger"]'></anvil-component>
+            </div>
+            <div anvil:name="problems_part"><h3>To fix first</h3><ul class="osn-bad" anvil:dom-node="problems"></ul></div>
+            <div anvil:name="ready_part">
+              <h3>Nothing is missing</h3>
+              <anvil-component type="CheckBox" name="fiction_box" prop:text="Every person, company and place in this case is invented"></anvil-component>
+              <anvil-component type="Button" name="ready_button" prop:text="Mark as ready" prop:role='["btn", "btn-primary"]'></anvil-component>
+            </div>
+            <p anvil:name="ready_note">Ready for class. Set it from <a href="#class">your class page</a>. Changes you save here reach the class at once.</p>
+            <div anvil:name="tips_part"><h3>Could be better</h3><ul anvil:dom-node="tips"></ul></div>
+            <div anvil:name="map_part">
+              <h3>The way through your case</h3>
+              <anvil-component type="Osinty.Components.BoardStage" name="stage"></anvil-component>
+              <p class="small muted">Brass thread: one find leads to the next. Red string: the answer stands in that document. A question on the desk can't be answered.</p>
+              <ol class="osn-steps" anvil:dom-node="steps"></ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </anvil-block>
+</anvil-form>

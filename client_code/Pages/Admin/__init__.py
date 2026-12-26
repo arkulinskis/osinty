@@ -3,7 +3,7 @@ from anvil import *
 from ._anvil_designer import AdminTemplate
 from ... import os_data, state
 
-TABS = ["overview", "feedback", "users", "training", "bulletins", "demo"]
+TABS = ["overview", "feedback", "users", "training", "cases", "bulletins", "demo"]
 
 
 class Admin(AdminTemplate):
@@ -127,6 +127,21 @@ class Admin(AdminTemplate):
         if r:
             self._draw_links(r)
             state.toast("Checked %d tools: %d down." % (r["total"], r["n_down"]), "error" if r["n_down"] else "ok")
+
+    # ---- cases written by instructors
+    def _cases(self):
+        items = state.call("admin_class_cases")["items"]
+        self.cc_panel.items = [dict(c, host=self) for c in items]
+        self.no_cc.visible = not items
+
+    def reload_cases(self):
+        self._cases()
+
+    # ---- instructor licence sales
+    @handle("sales_button", "click")
+    def sales_button_click(self, **event_args):
+        from ...Dialogs.LifetimeSales import LifetimeSales
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
 
     # ---- bulletins
     def _bulletins(self):

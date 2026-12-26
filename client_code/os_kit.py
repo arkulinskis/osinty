@@ -80,3 +80,13 @@ def celebrate(reply):
 def _promotion(reply):
     from .Dialogs.Promotion import Promotion
     anvil.alert(Promotion(reply=reply), buttons=[], role="app-dialog", dismissible=True)
+
+
+def make(tag, doc=None):
+    """A new page element."""
+    return (doc or window.get("document")).createElement(tag)
+
+
+def nodes(root, selector):
+    """The elements under root that match, as a Python list."""
+    return list(root.querySelectorAll(selector))

@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 RADIO = ["spiralis", "toulouse", "high-notes", "the-labyrinth", "a-moment"]  # moody tracks streamed by ArkMusic (theme/assets/ark-music.js)
@@ -37,9 +37,10 @@ class Shell(ShellTemplate):
         self.guest_actions.visible = not me and page != "auth"
         self.tabbar.visible = bool(me)
         self.foot_kit.visible = bool(me)
+        self.licence_button.visible = bool(me) and lifetime.gate_on() and not lifetime.unlocked()
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#home" if me else "#landing")
-        links = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in router.NAV] if me else []
+        links = [{"page": p, "label": label, "icon": icon, "on": p == page} for p, label, icon in (router.NAV if me else router.GUEST_NAV)]
         self.nav_panel.items = links
         self.tab_panel.items = links[:4]
         self.tab_profile.classes["on"] = page == "profile"
@@ -109,6 +110,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def licence_click(self, event):
+        self.menu.visible = False
+        lifetime.offer("The instructor licence")
 
     def feedback_click(self, event):
         self.menu.visible = False

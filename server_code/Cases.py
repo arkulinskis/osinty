@@ -458,7 +458,7 @@ def case_gate(case_id, gate_id, option_id):
     case = cx["case"]
     gate = None if work["gates"].get("_off") else _gate(case, gate_id)
     option = _option(gate, option_id) if gate else None
-    if option is None or w is None:
+    if gate is None or option is None or w is None:
         return say(case, "no_option")
     now_in_force = _choice(gate, work["gates"])
     if now_in_force and now_in_force["effect"] != "closed":
