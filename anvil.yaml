@@ -53,6 +53,44 @@ db_schema:
     indexes: []
     server: full
     title: Bulletins
+  case_reports:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: case
+      target: class_cases
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: reason
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: details
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Case reports
   case_runs:
     client: none
     columns:
@@ -135,6 +173,53 @@ db_schema:
     indexes: []
     server: full
     title: Case runs
+  case_work:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: case_id
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: gates
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: board
+      type: simpleObject
+    - admin_ui:
+        order: 4
+        width: 200
+      name: theory
+      type: simpleObject
+    - admin_ui:
+        order: 5
+        width: 200
+      name: report
+      type: simpleObject
+    - admin_ui:
+        order: 6
+        width: 200
+      name: trail
+      type: simpleObject
+    - admin_ui:
+        order: 7
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Case work
   chair_runs:
     client: none
     columns:
@@ -203,6 +288,193 @@ db_schema:
     indexes: []
     server: full
     title: Chair stats
+  class_cases:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: public_id
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 4
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: created
+      type: datetime
+    - admin_ui:
+        order: 6
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Class cases
+  class_marks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: task
+      target: class_tasks
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: member
+      target: class_members
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: marks
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: comment
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: released
+      type: bool
+    - admin_ui:
+        order: 5
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Class marks
+  class_members:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: cls
+      target: classes
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: joined
+      type: datetime
+    indexes: []
+    server: full
+    title: Class members
+  class_tasks:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: cls
+      target: classes
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: case_id
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: title
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: note
+      type: string
+    - admin_ui:
+        order: 5
+        width: 200
+      name: due
+      type: date
+    - admin_ui:
+        order: 6
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 7
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Class tasks
+  classes:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: owner
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: name
+      type: string
+    - admin_ui:
+        order: 2
+        width: 200
+      name: code
+      type: string
+    - admin_ui:
+        order: 3
+        width: 200
+      name: status
+      type: string
+    - admin_ui:
+        order: 4
+        width: 200
+      name: created
+      type: datetime
+    indexes: []
+    server: full
+    title: Classes
   error_log:
     client: none
     columns:
@@ -549,6 +821,34 @@ db_schema:
     indexes: []
     server: full
     title: Progress
+  report_drafts:
+    client: none
+    columns:
+    - admin_ui:
+        order: 0
+        width: 200
+      name: investigation
+      target: investigations
+      type: link_single
+    - admin_ui:
+        order: 1
+        width: 200
+      name: user
+      target: users
+      type: link_single
+    - admin_ui:
+        order: 2
+        width: 200
+      name: data
+      type: simpleObject
+    - admin_ui:
+        order: 3
+        width: 200
+      name: updated
+      type: datetime
+    indexes: []
+    server: full
+    title: Report drafts
   users:
     client: none
     columns:

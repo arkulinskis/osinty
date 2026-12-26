@@ -11,6 +11,7 @@ from anvil.tables import app_tables
 
 from . import common as C
 from . import Agents
+from . import Reports
 
 STATUSES = ("open", "cold", "closed")
 KINDS = ("person", "username", "email", "phone", "address", "place", "domain", "organisation", "vehicle", "image", "event", "document", "note")
@@ -210,6 +211,7 @@ def delete_investigation(inv_id):
         link.delete()
     for lead in app_tables.leads.search(investigation=inv):
         lead.delete()
+    Reports.forget(inv)
     inv.delete()
     return C.ok()
 

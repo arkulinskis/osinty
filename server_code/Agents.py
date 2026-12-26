@@ -27,13 +27,14 @@ BADGES = [
     ("academy", "Valedictorian", "Pass every lesson in the Academy.", "star"),
     ("first_case", "Case Closed", "Solve your first case file.", "folder"),
     ("no_hints", "Lone Wolf", "Solve a case without a single hint.", "eye"),
-    ("all_cases", "Legend of the Bureau", "Solve every case file.", "crown"),
+    ("all_cases", "Legend of the Bureau", "Solve all eight files in the cabinet.", "crown"),
     ("casebook", "Gumshoe's Notebook", "Put five leads in one investigation.", "edit"),
     ("strings", "Red String", "Connect three pairs of leads on a corkboard.", "link"),
     ("streak3", "Night Shift", "Be on duty three days in a row.", "moon"),
     ("streak7", "Relentless", "Be on duty seven days in a row.", "flame"),
     ("kit5", "Well Equipped", "Save five tools to your Field Kit.", "tool"),
 ]
+CABINET = {c["id"] for c in CC.CASES}  # the eight files of the cabinet (other shelves: Cases.py)
 TOTAL_LESSONS = sum(len(m["lessons"]) for m in LC.MODULES)
 
 
@@ -104,7 +105,7 @@ def earned_badges(user):
         got.add("first_case")
     if any(not sum((r["hints"] or {}).values()) for r in runs):
         got.add("no_hints")
-    if len({r["case_id"] for r in runs}) >= len(CC.CASES):
+    if len({r["case_id"] for r in runs} & CABINET) >= len(CABINET):
         got.add("all_cases")
     links = 0
     for inv in invs:
@@ -191,7 +192,7 @@ def get_office():
                            "total": len(c["questions"]), "found": len(r["found"] or [])})
         if next_case is None and (r is None or (r["status"] != "solved" and not r["xp"])):
             next_case = {"id": c["id"], "title": c["title"], "codename": c["codename"], "level": c["level"], "teaser": c["teaser"], "xp": c["xp"]}
-    solved = len([r for r in runs.values() if r["xp"]])
+    solved = len([r for r in runs.values() if r["xp"] and r["case_id"] in CABINET])
     invs = list(app_tables.investigations.search(owner=me))
     bulletins = sorted(app_tables.bulletins.search(), key=lambda b: b["created"], reverse=True)[:4]
     got = earned_badges(me)
@@ -229,7 +230,7 @@ def get_dossier():
     return {"me": rank_info(me["xp"]), "streak": live_streak(me), "ranks": [{"xp": r[0], "name": r[1]} for r in RANKS],
             "lessons_done": len(progress), "lessons_total": TOTAL_LESSONS,
             "perfect": len([p for p in progress if p["score"] == p["total"]]),
-            "cases_solved": len(runs), "cases_total": len(CC.CASES),
+            "cases_solved": len([r for r in runs if r["case_id"] in CABINET]), "cases_extra": len([r for r in runs if r["case_id"] not in CABINET]), "cases_total": len(CC.CASES),
             "best_case": max([r["score"] or 0 for r in runs] or [0]),
             "investigations": len(app_tables.investigations.search(owner=me)),
             "badges": badge_list(got), "board_hidden": bool(me["board_hidden"]),

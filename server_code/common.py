@@ -7,6 +7,7 @@ Rules every callable follows:
   - expected problems return C.fail("Message the user can read"); the page shows it
 """
 import datetime as dt
+import hashlib
 import re
 
 import anvil.server
@@ -72,9 +73,12 @@ def require_admin():
 
 
 def name_of(user):
+    """The name other people see: the one they chose, or a neutral number. Never a piece of their email address."""
     if user is None:
         return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    if user["display_name"]:
+        return user["display_name"]
+    return "Agent %d" % (1000 + int(hashlib.sha256(str(user.get_id()).encode()).hexdigest()[:8], 16) % 9000)
 
 
 def row_by_id(table, row_id):

@@ -13,9 +13,11 @@ ADMIN_EMAILS = AdminAccess.ADMIN_EMAILS  # from the App Secret `admin_emails`
 
 
 def me_dict(user):
+    """The person's own view of themselves (their greeting may use the start of their email; what others see is C.name_of)."""
     if user is None:
         return None
-    return {"id": user.get_id(), "email": user["email"], "name": C.name_of(user),
+    own = user["display_name"] or (user["email"] or "Agent").split("@")[0].capitalize()
+    return {"id": user.get_id(), "email": user["email"], "name": own, "public_name": C.name_of(user),
             "is_admin": C.is_admin(user), "joined": C.iso(user["signed_up"])}
 
 

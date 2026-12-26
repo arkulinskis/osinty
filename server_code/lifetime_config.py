@@ -6,19 +6,19 @@
     PRICE      the one-time price in US dollars
     CAPS       fair-use limits for lifetime buyers per month, e.g. {"scans": 20} (check with Lifetime.within_cap)
     FREE_CAPS  the same limits for free users, e.g. {"scans": 3}
-Written by tools/lifetime_rollout.py from APP_MAKER/money/lifetime/plan.json; edit freely afterwards.
+Only instructors pay, once. Students never do, and learning alone stays free.
 """
 APP_NAME = "Osinty"
 FREE = [
-    "The first 3 case files",
-    "The first lessons",
+    "The whole Academy, every case, the season and the drills",
+    "One class with up to 5 students",
+    "Writing your own case and trying it yourself",
 ]
 PAID = [
-    "The full casebook",
-    "The field kit",
-    "New cases as they come out",
-    "The certificate",
+    "Up to 20 classes with 60 students each",
+    "Set the cases you wrote as class work",
+    "Your students never pay",
 ]
-PRICE = 34
+PRICE = 49
 CAPS = {}
 FREE_CAPS = {}
