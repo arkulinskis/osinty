@@ -226,7 +226,7 @@ class Investigation(InvestigationTemplate):
         n["r_opened"].textContent = os_kit.long_date(I["created"])
         n["r_leads"].textContent = "%d (%d graded)" % (len(leads), len([l for l in leads if l["grade"]]))
         n["r_links"].textContent = str(len(links))
-        groups: dict = {}
+        groups = {}
         order = []
         for l in leads:
             if l["kind"] not in groups:
