@@ -111,39 +111,55 @@ def create_investigation(title, subject="", objective=""):
     return C.ok(investigation=_inv(inv))
 
 
+# A finished example, invented for the casebook. It belongs to no case file: never put a case's documents or answers here.
 SAMPLE: dict = {
-    "title": "Training file: the Lumenhaus network",
-    "subject": "Who runs lumenhaus-deals.example?",
-    "objective": "Establish the age of the shop, whether it belongs to a network of fake shops, and who might be behind it. For the client's report to police and the bank.",
+    "title": "Training file: how old is the carousel?",
+    "subject": "The wooden carousel in Tilbrook town park",
+    "objective": "In which year was the Tilbrook carousel built? The park's volunteers want to print \"built in 1892, the oldest in the country\" on a leaflet and asked for a check first.",
     "leads": [
-        ("domain", "lumenhaus-deals.example", "Fake lamp shop, 'trusted since 1998'. Customers paid, nothing arrived.", "Client", "B2", "", 60, 60),
-        ("event", "Domain registered 2 Sep 2026", "Contradicts 'since 1998'. Privacy service on.", "WHOIS lookup", "A1", "2026-09-02", 330, 30),
-        ("document", "Tracking ID LX-447821", "In the page source. Pivot!", "View source", "A1", "", 120, 240),
-        ("domain", "nordic-sofa-outlet.example", "Same tracking ID. 212 bad reviews, vanished March 2025.", "Source-code search", "B2", "", 420, 230),
-        ("organisation", "VK Media Solutions SIA", "Historical WHOIS of the sofa shop (Mar 2024). Liquidated Nov 2025.", "Historical WHOIS", "B3", "2024-03-12", 720, 180),
-        ("person", "Velta Krūmiņa", "Director of VK Media; also on 2 other liquidated firms. Do NOT contact.", "Business register", "B3", "", 760, 380),
+        ("image", "Painted board: \"Fennimore & Daughters, 1892\"", "The only basis for the claim. It gives a firm and a year, but doesn't say what happened in that year.", "Photo by the volunteers", "B3", "", 40, 50),
+        ("organisation", "Fennimore & Daughters, carousel makers", "The firm was founded in 1892 and printed that year on all its work, new or old.", "Trade directory, 1920", "B2", "1892", 400, 40),
+        ("document", "Order book, no. 212: \"24 horses, for Tilbrook\"", "Ordered in March 1908, delivered in May 1909. The number 212 is also cut into the carousel's centre pole.", "tilbrook-archive.example, scan of the order book", "A1", "1908-03", 770, 50),
+        ("event", "Opening day, 5 June 1909", "\"The new carousel turned for the first time.\" Describes 24 horses and a painted board.", "Tilbrook Gazette, 1909", "B1", "1909-06-05", 400, 330),
+        ("document", "Council minutes: a place for \"a new carousel\"", "The council rents out a corner of the park. No earlier carousel is mentioned.", "Council minutes, 1909", "A2", "1909-02", 770, 380),
+        ("place", "Tilbrook town park", "The park itself opened in 1901, so nothing stood here in 1892.", "Old town maps, 1895 and 1902", "A2", "1901", 40, 420),
+        ("note", "Other explanation: an older carousel, moved here", "Tested: the order book says \"new work\" and the number on the pole matches. Not supported.", "Own reasoning", "", "", 400, 545),
     ],
-    "links": [(0, 1, "registered"), (0, 2, "uses"), (2, 3, "shared ID"), (3, 4, "registrant 2024"), (4, 5, "director")],
-    "checklist": {"purpose": True, "law": True, "question": True, "opsec": True},
+    "links": [(0, 1, "names the maker"), (1, 2, "kept the order book"), (2, 3, "delivered, then opened"), (4, 3, "made room for it"), (5, 3, "stands here"), (6, 2, "ruled out by")],
+    "checklist": {key: True for key, _text in CHECKLIST},
+    "report": {
+        "answer": "The carousel was built in 1908 and 1909, not in 1892. The year on the painted board is the year the maker's firm was founded.",
+        "statements": [
+            ("The carousel was ordered in March 1908 and opened on 5 June 1909.", "fact", (2, 3), "high"),
+            ("1892 is the founding year of Fennimore & Daughters, which the firm printed on its work.", "fact", (1,), "moderate"),
+            ("The volunteers most likely took the founding year on the board for the year of construction.", "assessment", (0, 1), "moderate"),
+        ],
+        "unknown": "Whether any of the 24 horses were replaced later. Nobody has compared carousels across the country, so \"the oldest\" can't be claimed.",
+        "other": "An older carousel could have been moved to Tilbrook. The order book says \"new work\", and its number is on the centre pole, so this is unlikely.",
+    },
 }
 
 
 @anvil.server.callable(require_user=True)
 def create_sample_investigation():
-    """A filled-in training investigation, so the corkboard and report make sense at once."""
+    """A finished training investigation with its report, so the corkboard and report make sense at once."""
     me = C.require_user()
     if len(app_tables.investigations.search(owner=me)) >= MAX_INVESTIGATIONS:
         return C.fail("You have %d investigations. Delete a few old ones first." % MAX_INVESTIGATIONS)
     if C.rate_limited("create_investigation", 20, 3600):
         return C.fail("That's a lot of new files in an hour. Try again later.")
     inv = app_tables.investigations.add_row(owner=me, title=SAMPLE["title"], subject=SAMPLE["subject"], objective=SAMPLE["objective"],
-                                            status="open", checklist=dict(SAMPLE["checklist"]), created=C.now(), updated=C.now(), is_demo=False)
+                                            status="closed", checklist=dict(SAMPLE["checklist"]), created=C.now(), updated=C.now(), is_demo=False)
     leads = []
     for kind, value, note, source, grade, when, x, y in SAMPLE["leads"]:
         leads.append(app_tables.leads.add_row(investigation=inv, kind=kind, value=value, note=note, source=source, grade=grade,
                                               when=when, x=x, y=y, created=C.now()))
     for a, b, label in SAMPLE["links"]:
         app_tables.links.add_row(investigation=inv, a=leads[a], b=leads[b], label=label, created=C.now())
+    report = SAMPLE["report"]
+    Reports.save_report(inv.get_id(), {"answer": report["answer"], "unknown": report["unknown"], "other": report["other"],
+                                       "statements": [{"text": text, "kind": kind, "docs": [leads[i].get_id() for i in on], "conf": conf}
+                                                      for text, kind, on, conf in report["statements"]]})
     Agents.touch(me)
     return C.ok(investigation=_inv(inv))
 

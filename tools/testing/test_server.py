@@ -638,13 +638,16 @@ assert len(got["leads"]) == 2 and got["links"][0]["label"] == "registrant"
 sample = ok(call("create_sample_investigation"))["investigation"]
 sg = ok(call("get_investigation", sample["id"]))
 lid = sg["leads"][0]["id"]
+rp = ok(call("get_report", sample["id"]))["report"]
+assert sample["status"] == "closed" and rp["answer"] and len(rp["statements"]) == 3 and all(x["docs"] for x in rp["statements"])
+assert "lumenhaus" not in str((sg, rp)).lower(), "the sample gives away no case"
 rp = ok(call("save_report", sample["id"], {"answer": "One network", "statements": [{"text": "Same tracker", "docs": [lid, "zz"], "conf": "high"}]}))
 assert rp["report"]["statements"][0]["docs"] == [lid] and ok(call("get_report", sample["id"]))["report"]["answer"] == "One network"
 as_user(bob)
 bad(call("get_report", sample["id"]))
 bad(call("save_report", sample["id"], {}))
 as_user(ana)
-assert len(sg["leads"]) == 6 and len(sg["links"]) == 5
+assert len(sg["leads"]) == 7 and len(sg["links"]) == 6
 earned = A.earned_badges(ana)
 assert "casebook" in earned and "strings" in earned
 as_user(bob)

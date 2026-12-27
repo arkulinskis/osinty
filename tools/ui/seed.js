@@ -49,6 +49,12 @@
     await until(() => /^#studio\/.+/.test(location.hash) && window.UI_READY && button(/Save and check/), 'the editor');
     seed.studio = location.hash;
 
+    await open('#casebook');
+    button(/Add the training file/).click();
+    await until(() => /^#casebook\/.+/.test(location.hash) && window.UI_READY && $('.cb-pin'), 'the training file');
+    seed.sample = location.hash;
+    seed.sampleReport = location.hash + '/report';
+
     await open('#cases/c3');
     await search('WHOIS', 'lumenhaus-deals.example');
     await search('Archive|TimeVault', 'lumenhaus-deals.example');
