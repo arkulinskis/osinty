@@ -15,6 +15,7 @@ FREE = [
     "Writing your own case and trying it yourself",
 ]
 PAID = [
+    "106 recordings: the course read aloud, 4 hours",
     "Up to 20 classes with 60 students each",
     "Set the cases you wrote as class work",
     "Your students never pay",

@@ -193,3 +193,9 @@ Sign-up keeps the tick box (`legal.consent_field()` in Pages/Auth). Feedback = P
 - **Season stock ends March 2027:** add to `cases_season.py` (with `month` and `solution`) or change the text on `#cases` and the landing.
 - **Evidence board:** state from `client_code/evidence.py`, drawn by `theme/assets/os-nd.js` through `Components/BoardStage`; the same facts
   must stand in words beside it. New CSS classes start with `osn-`.
+
+## Recorded lessons
+`#audio` (Pages/Audio) and the bar on lesson pages (Components/RecordingBar) play the course read aloud, from the private Cloudflare bucket `yourupskill-voice`.
+The paywall (server_code/Recordings.py) is ALWAYS up, also before a Stripe key exists: only the free sample plays without a purchase. App Secret `voice_key`.
+Shared files: edit them in APP_MAKER/new-dawn/kit/voice and run `voice_rollout.py apply`, not here. `recordings_data.py` is generated. After changing course text: course-voice/run.py, media/voice/voice_r2.py upload, `voice_rollout.py data`.
+Test: `python tools/testing/test_recordings.py`.
