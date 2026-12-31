@@ -972,6 +972,12 @@ db_schema:
       client_hidden: false
       name: briefing_day
       type: date
+    - admin_ui:
+        order: 20
+        width: 200
+      client_hidden: true
+      name: remembered_logins
+      type: simpleObject
     indexes: []
     server: full
     title: Users
