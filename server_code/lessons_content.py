@@ -326,7 +326,7 @@ MODULES: list = [
                     "Look for the subject in other people's public content."
                 ],
                 "tools": ["whatsmyname", "googlelens"],
-                "field_note": "When the front door is locked (private account), walk around to the friends' windows (their public posts).",
+                "field_note": "When the front door is locked (private account), stop and ask whether your question justifies looking further. If it does, what friends chose to post in public is the limit: never send a request under a false name to get inside.",
                 "quiz": [
                     {"q": "Your subject's account is private. Where might you still see them?",
                      "options": ["Nowhere", "In public posts and tagged photos by friends, clubs and family", "Only in paid databases", "In their private messages"],
@@ -628,7 +628,7 @@ MODULES: list = [
                     "Every domain has a registration record. **WHOIS/RDAP** shows the registrar, creation date and sometimes the owner, though privacy services now hide most owners. **Historical WHOIS** services keep records from before privacy was switched on.",
                     "A **creation date** is a quick truth test: a shop claiming 'since 1998' on a domain registered three weeks ago is lying about something.",
                     "**DNS** records, reverse-IP lookups and **certificate transparency** logs (crt.sh) reveal other domains and subdomains on the same infrastructure. URLScan shows what a page loads and where it's hosted.",
-                    "Shared **tracking IDs** are the classic pivot: analytics and advertising codes (for example Google Analytics or AdSense IDs) are tied to one account. Two websites using the same code are almost certainly run by the same person or company. Search the ID itself."
+                    "Shared **tracking IDs** are the classic pivot: analytics and advertising codes (for example Google Analytics or AdSense IDs) are tied to one account. Two websites using the same code are often run by the same person or company, but a copied template or a shared agency leaves the same trace. Treat it as a strong lead and confirm it with a second, independent link. Search the ID itself."
                 ],
                 "steps": [
                     "Look up WHOIS: registrar, creation date, name servers.",
@@ -666,7 +666,7 @@ MODULES: list = [
                     "Note lifestyle clues and verify them against registries."
                 ],
                 "tools": ["opencorporates", "courtlistener", "flightradar", "marinetraffic"],
-                "field_note": "Rich people rarely own things in their own name. Check their companies, trusts and spouses' names.",
+                "field_note": "Property and boats are often held through a company or a relative. If your question justifies it, check their companies, trusts and spouses' names.",
                 "quiz": [
                     {"q": "How are bank account details legally obtained in a civil case?",
                      "options": ["By pretexting the bank", "Through court processes like subpoenas, handled by lawyers", "From social media", "By guessing"],

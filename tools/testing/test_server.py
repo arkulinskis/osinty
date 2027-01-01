@@ -722,7 +722,7 @@ if "legal_server" in M:
 PUBLIC = {"log_client_error", "session_ping", "get_me", "submit_feedback", "legal_state", "legal_accept",
           "try_gate", "news_list", "news_open", "news_check", "news_file", "quick_quiz", "quick_submit", "french_pack",
           "pictures_today", "pictures_more", "pictures_answer",  # newsroom, short quizzes, French pack, picture drills: open to guests
-          "try_case", "try_search", "try_hint", "try_answer", "get_chair", "submit_chair", "lifetime_status", "lifetime_confirm", "recordings_page", "recordings_all", "recording_link",}  # case #1 training run + the client chair: open to guests
+          "try_case", "try_search", "try_hint", "try_answer", "get_chair", "submit_chair", "lifetime_status", "lifetime_confirm", "recordings_page", "recordings_all", "recording_link", "principle_for", "principles_all",}  # case #1 training run + the client chair: open to guests
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue

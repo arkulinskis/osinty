@@ -30,6 +30,7 @@ PAGES = {
     "pictures": (None, "Verify the picture"),
     "protect": (None, "Protect yourself"),
     "fr": (None, "Enquêter en français"),
+    "principles": (None, "First principles"),
     "audio": (None, "Listen to the course"),
     "profile": ("user", "Your dossier"),
     "admin": ("admin", "Admin"),
@@ -75,6 +76,9 @@ def _form(name, args):
     if name == "kit":
         from .Pages.Kit import Kit
         return Kit
+    if name == "principles":
+        from .Pages.Principles import Principles
+        return Principles
     if name == "audio":
         from .Pages.Audio import Audio
         return Audio
